@@ -17,7 +17,6 @@ import {
   Text,
 } from "@expo/ui/jetpack-compose";
 import {
-  align,
   clickable,
   clip,
   fillMaxWidth,
@@ -47,7 +46,10 @@ export default function Bing() {
   const renderBingImage = () => {
     if (query.isPending) {
       return (
-        <Column modifiers={[fillMaxWidth(), paddingAll(32), align("center")]}>
+        <Column
+          modifiers={[fillMaxWidth(), paddingAll(32)]}
+          horizontalAlignment="center"
+        >
           <CircularProgressIndicator />
         </Column>
       );

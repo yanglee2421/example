@@ -1,14 +1,28 @@
 import { fetchNews } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
 import { useStorageStore } from "@/hooks/useStorageStore";
-import { Column, Host, List, ListItem, Spacer, Text } from "@expo/ui";
 import {
   Card,
   CircularProgressIndicator,
+  Column,
   HorizontalDivider,
+  Host,
+  Icon,
+  LazyColumn,
+  PullToRefreshBox,
+  Row,
+  Spacer,
   Surface,
+  Text,
 } from "@expo/ui/jetpack-compose";
-import { fillMaxWidth, paddingAll } from "@expo/ui/jetpack-compose/modifiers";
+import {
+  clickable,
+  fillMaxWidth,
+  height,
+  padding,
+  paddingAll,
+  weight,
+} from "@expo/ui/jetpack-compose/modifiers";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
 import { Share } from "react-native";
@@ -21,7 +35,10 @@ export default function News() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column alignment="center" modifiers={[fillMaxWidth(), paddingAll(32)]}>
+        <Column
+          horizontalAlignment="center"
+          modifiers={[fillMaxWidth(), paddingAll(32)]}
+        >
           <CircularProgressIndicator />
         </Column>
       );
@@ -30,9 +47,9 @@ export default function News() {
     if (query.isError) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Error</Text>
-            <Text textStyle={{ fontSize: 14 }}>{query.error?.message}</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Error</Text>
+            <Text style={{ fontSize: 14 }}>{query.error?.message}</Text>
           </Column>
         </Card>
       );
@@ -42,21 +59,25 @@ export default function News() {
 
     return (
       <>
-        <ListItem>
-          <Column>
-            <Text textStyle={{ fontSize: 20 }}>{query.data?.data.date}</Text>
-            <Spacer size={2} />
-            <Text textStyle={{ fontSize: 14 }}>{query.data?.data.weiyu}</Text>
-          </Column>
-        </ListItem>
+        <Column modifiers={[padding(12, 8, 12, 8)]}>
+          <Text style={{ fontSize: 20 }}>{query.data?.data.date}</Text>
+          <Spacer modifiers={[height(2)]} />
+          <Text style={{ fontSize: 14 }}>{query.data?.data.weiyu}</Text>
+        </Column>
         <HorizontalDivider />
         {list.map((item) => {
           return (
             <React.Fragment key={item}>
-              <ListItem
-                onPress={() => Share.share({ message: item })}
-                supportingText={item.trim()}
-              />
+              <Row
+                modifiers={[
+                  clickable(() => Share.share({ message: item })),
+                  padding(12, 8, 12, 8),
+                ]}
+                verticalAlignment="center"
+              >
+                <Text modifiers={[weight(1)]}>{item.trim()}</Text>
+                <Icon source={require("@expo/material-symbols/share.xml")} />
+              </Row>
               <HorizontalDivider />
             </React.Fragment>
           );
@@ -70,13 +91,15 @@ export default function News() {
       <Surface>
         <Column>
           <AppHeader pageName="News" />
-          <List
+          <PullToRefreshBox
             onRefresh={async () => {
               await query.refetch();
             }}
+            isRefreshing={query.isRefetching}
+            contentAlignment="topCenter"
           >
-            {renderQuery()}
-          </List>
+            <LazyColumn>{renderQuery()}</LazyColumn>
+          </PullToRefreshBox>
         </Column>
       </Surface>
     </Host>

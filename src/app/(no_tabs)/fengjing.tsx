@@ -56,7 +56,10 @@ export default function Page() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column modifiers={[fillMaxWidth(), paddingAll(32), align("center")]}>
+        <Column
+          modifiers={[fillMaxWidth(), paddingAll(32)]}
+          horizontalAlignment="center"
+        >
           <CircularProgressIndicator />
         </Column>
       );

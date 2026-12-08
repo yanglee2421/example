@@ -3,28 +3,25 @@
 ## Installation
 
 [Android CLI](https://developer.android.com/cli)
-
 [Android Studio](https://developer.android.google.cn/studio?hl=zh-cn)
+[windows-long-paths](https://docs.expo.dev/troubleshooting/windows-long-paths)
 
 ```powershell
 # Install chocolatey
-powershell -c "irm https://community.chocolatey.org/install.ps1|iex"
-
 # Install JDK
-choco install -y microsoft-openjdk17
-
 # Install Android CLI
+powershell -c "irm https://community.chocolatey.org/install.ps1|iex"
+choco install -y microsoft-openjdk17
 winget install --id Google.AndroidCLI
 
-# Add Env ANDROID_HOME %USERPROFILE%\android_sdk
-# Add Path %ANDROID_HOME%\platform-tools
-# Add Path %ANDROID_HOME%\emulator
+# Enable Windows long path support
+New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
 
+# Add Env ANDROID_HOME %USERPROFILE%\AppData\Local\Android\Sdk
 # Install Android SDK packages
-android sdk install platform-tools build-tools/37.0.0
-
-# Install Emulator and Android 36
-android sdk install emulator platforms/android-37 system-images/android-37/google_apis/x86_64
+android init
+android sdk install platform-tools
+android sdk install cmake/3.31.6
 
 # Create and start Emulator
 avdmanager create avd -n iphone -k "system-images;android-36;google_apis;x86_64" -d "pixel"

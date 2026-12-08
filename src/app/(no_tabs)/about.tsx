@@ -1,7 +1,21 @@
 import { AppHeader } from "@/components/app-header";
-import { Button, Column, Host, Icon, List, Row, Spacer, Text } from "@expo/ui";
-import { HorizontalDivider, ListItem, Surface } from "@expo/ui/jetpack-compose";
-import { fillMaxWidth } from "@expo/ui/jetpack-compose/modifiers";
+import {
+  Column,
+  HorizontalDivider,
+  Host,
+  Icon,
+  ListItem,
+  Row,
+  Spacer,
+  Surface,
+  Text,
+  TextButton,
+} from "@expo/ui/jetpack-compose";
+import {
+  fillMaxWidth,
+  paddingAll,
+  weight,
+} from "@expo/ui/jetpack-compose/modifiers";
 import * as Application from "expo-application";
 import { openBrowserAsync } from "expo-web-browser";
 import { Linking } from "react-native";
@@ -15,81 +29,59 @@ export default function About() {
       <Surface>
         <Column>
           <AppHeader pageName="About" />
-          <List>
-            <ListItem>
-              <ListItem.OverlineContent>
-                <Text>App ID</Text>
-              </ListItem.OverlineContent>
-              <ListItem.HeadlineContent>
-                <Text>{Application.applicationId || ""}</Text>
-              </ListItem.HeadlineContent>
-              <ListItem.LeadingContent>
-                <Icon
-                  name={Icon.select({
-                    android: import("@expo/material-symbols/id_card.xml"),
-                    ios: "0.circle.ar",
-                  })}
-                />
-              </ListItem.LeadingContent>
-            </ListItem>
-            <HorizontalDivider />
-            <ListItem>
-              <ListItem.OverlineContent>
-                <Text>App Name</Text>
-              </ListItem.OverlineContent>
-              <ListItem.HeadlineContent>
-                <Text>{Application.applicationName || ""}</Text>
-              </ListItem.HeadlineContent>
-              <ListItem.LeadingContent>
-                <Icon
-                  name={Icon.select({
-                    android: import("@expo/material-symbols/badge.xml"),
-                    ios: "0.circle.ar",
-                  })}
-                />
-              </ListItem.LeadingContent>
-            </ListItem>
-            <HorizontalDivider />
-            <ListItem>
-              <ListItem.OverlineContent>
-                <Text>App Version</Text>
-              </ListItem.OverlineContent>
-              <ListItem.HeadlineContent>
-                <Text>{Application.nativeApplicationVersion || ""}</Text>
-              </ListItem.HeadlineContent>
-              <ListItem.LeadingContent>
-                <Icon
-                  name={Icon.select({
-                    android: import("@expo/material-symbols/numbers.xml"),
-                    ios: "0.circle.ar",
-                  })}
-                />
-              </ListItem.LeadingContent>
-            </ListItem>
-            <HorizontalDivider />
-            <ListItem>
-              <ListItem.OverlineContent>
-                <Text>Build Version</Text>
-              </ListItem.OverlineContent>
-              <ListItem.HeadlineContent>
-                <Text>{Application.nativeBuildVersion || ""}</Text>
-              </ListItem.HeadlineContent>
-              <ListItem.LeadingContent>
-                <Icon
-                  name={Icon.select({
-                    android: import("@expo/material-symbols/build.xml"),
-                    ios: "0.circle.ar",
-                  })}
-                />
-              </ListItem.LeadingContent>
-            </ListItem>
-          </List>
-          <Spacer flexible />
-          <Row style={{ padding: 14 }}>
-            <Button
+          <ListItem>
+            <ListItem.OverlineContent>
+              <Text>App ID</Text>
+            </ListItem.OverlineContent>
+            <ListItem.HeadlineContent>
+              <Text>{Application.applicationId || ""}</Text>
+            </ListItem.HeadlineContent>
+            <ListItem.LeadingContent>
+              <Icon source={require("@expo/material-symbols/id_card.xml")} />
+            </ListItem.LeadingContent>
+          </ListItem>
+          <HorizontalDivider />
+          <ListItem>
+            <ListItem.OverlineContent>
+              <Text>App Name</Text>
+            </ListItem.OverlineContent>
+            <ListItem.HeadlineContent>
+              <Text>{Application.applicationName || ""}</Text>
+            </ListItem.HeadlineContent>
+            <ListItem.LeadingContent>
+              <Icon source={require("@expo/material-symbols/badge.xml")} />
+            </ListItem.LeadingContent>
+          </ListItem>
+          <HorizontalDivider />
+          <ListItem>
+            <ListItem.OverlineContent>
+              <Text>App Version</Text>
+            </ListItem.OverlineContent>
+            <ListItem.HeadlineContent>
+              <Text>{Application.nativeApplicationVersion || ""}</Text>
+            </ListItem.HeadlineContent>
+            <ListItem.LeadingContent>
+              <Icon source={require("@expo/material-symbols/numbers.xml")} />
+            </ListItem.LeadingContent>
+          </ListItem>
+          <HorizontalDivider />
+          <ListItem>
+            <ListItem.OverlineContent>
+              <Text>Build Version</Text>
+            </ListItem.OverlineContent>
+            <ListItem.HeadlineContent>
+              <Text>{Application.nativeBuildVersion || ""}</Text>
+            </ListItem.HeadlineContent>
+            <ListItem.LeadingContent>
+              <Icon source={require("@expo/material-symbols/build.xml")} />
+            </ListItem.LeadingContent>
+          </ListItem>
+          <Spacer modifiers={[weight(1)]} />
+          <Row modifiers={[paddingAll(14)]}>
+            <TextButton
               modifiers={[fillMaxWidth()]}
-              variant="text"
-              onPress={async () => {
+
+              onClick={async () => {
                 const [ok] = await t(async () => {
                   await openBrowserAsync(githubUrl, {
                     enableBarCollapsing: true,
@@ -103,16 +95,16 @@ export default function About() {
                 Linking.openURL(githubUrl);
               }}
             >
-              <Row alignment="center" spacing={8}>
+              <Row
+                horizontalArrangement={{ spacedBy: 8 }}
+                verticalAlignment="center"
+              >
                 <Icon
-                  name={Icon.select({
-                    android: import("@expo/material-symbols/bug_report.xml"),
-                    ios: "0.circle.ar",
-                  })}
+                  source={require("@expo/material-symbols/bug_report.xml")}
                 />
                 <Text>Open GitHub</Text>
               </Row>
-            </Button>
+            </TextButton>
           </Row>
         </Column>
       </Surface>

@@ -1,28 +1,28 @@
 import {
+  Box,
   Button,
+  Card,
+  CircularProgressIndicator,
   Column,
+  FloatingActionButton,
   Host,
   Icon,
   RNHostView,
   Row,
-  Spacer,
-  Text,
-} from "@expo/ui";
-import {
-  Box,
-  Card,
-  CircularProgressIndicator,
-  FloatingActionButton,
   SnackbarHost,
   SnackbarHostRef,
+  Spacer,
   Surface,
+  Text,
 } from "@expo/ui/jetpack-compose";
 import {
   align,
   fillMaxSize,
   fillMaxWidth,
+  height,
   padding,
   paddingAll,
+  weight,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useMutation } from "@tanstack/react-query";
 import type { CameraType } from "expo-camera";
@@ -52,141 +52,144 @@ export default function Qrcode() {
     networkMode: "offlineFirst",
   });
 
-  // Camera permissions are still loading.
-  if (!permission) {
-    return (
-      <Column alignment="center" modifiers={[fillMaxWidth(), paddingAll(32)]}>
-        <CircularProgressIndicator />
-      </Column>
-    );
-  }
+  const renderContent = () => {
+    // Camera permissions are still loading.
+    if (!permission) {
+      return (
+        <Column
+          modifiers={[fillMaxWidth(), paddingAll(32)]}
+          horizontalAlignment="center"
+        >
+          <CircularProgressIndicator />
+        </Column>
+      );
+    }
 
-  // Camera permissions are not granted yet.
-  if (!permission.granted) {
-    return (
-      <Host style={{ flex: 1 }}>
-        <Surface>
-          <Row alignment="center" modifiers={[paddingAll(16)]}>
-            <Card modifiers={[align("center")]}>
-              <Column style={{ padding: 16 }}>
-                <Text textStyle={{ fontSize: 24 }}>Need Permission</Text>
-                <Text textStyle={{ fontSize: 16 }}>
-                  We need your permission to show the camera
-                </Text>
-                <Button
-                  onPress={requestPermission}
-                  label="grant permission"
-                  modifiers={[fillMaxWidth()]}
-                />
-              </Column>
-            </Card>
-          </Row>
-        </Surface>
-      </Host>
-    );
-  }
+    // Camera permissions are not granted yet.
+    if (!permission.granted) {
+      return (
+        <Row
+          horizontalAlignment="center"
+          verticalAlignment="center"
+          modifiers={[paddingAll(16)]}
+        >
+          <Card modifiers={[align("center")]}>
+            <Column modifiers={[paddingAll(16)]}>
+              <Text style={{ fontSize: 24 }}>Need Permission</Text>
+              <Text style={{ fontSize: 16 }}>
+                We need your permission to show the camera
+              </Text>
+              <Button onClick={requestPermission} modifiers={[fillMaxWidth()]}>
+                <Text>grant permission</Text>
+              </Button>
+            </Column>
+          </Card>
+        </Row>
+      );
+    }
 
-  if (data) {
-    return (
-      <Host style={{ flex: 1 }}>
-        <Surface>
-          <Box modifiers={[fillMaxSize()]}>
-            <Card modifiers={[align("center"), padding(16, 0, 16, 0)]}>
-              <Column style={{ padding: 16 }} spacing={8}>
-                <Text textStyle={{ fontSize: 24 }}>QR Code</Text>
-                <Text textStyle={{ fontSize: 14 }}>{"Code Data: " + data}</Text>
-                <Text textStyle={{ fontSize: 16 }}>
-                  {"Code Type: " + codeType}
-                </Text>
-                <Button
-                  label="Copy"
-                  modifiers={[fillMaxWidth()]}
-                  onPress={() => {
-                    copy.mutate(data, {
-                      onError(error) {
-                        snackbarRef.current?.showSnackbar({
-                          message: error.message,
-                        });
-                      },
-                      onSuccess() {
-                        snackbarRef.current?.showSnackbar({
-                          message: "Copied!",
-                        });
-                      },
-                    });
-                  }}
-                  disabled={copy.isPending}
-                />
-                <Button
-                  label="Continue"
-                  modifiers={[fillMaxWidth()]}
-                  onPress={() => {
-                    setData("");
-                  }}
-                />
-              </Column>
-            </Card>
-            <Box modifiers={[align("bottomCenter")]}>
-              <SnackbarHost ref={snackbarRef} />
-            </Box>
+    if (data) {
+      return (
+        <Box modifiers={[fillMaxSize()]}>
+          <Card modifiers={[align("center"), padding(16, 0, 16, 0)]}>
+            <Column
+              modifiers={[paddingAll(16)]}
+              verticalArrangement={{ spacedBy: 8 }}
+            >
+              <Text style={{ fontSize: 24 }}>QR Code</Text>
+              <Text style={{ fontSize: 14 }}>{"Code Data: " + data}</Text>
+              <Text style={{ fontSize: 16 }}>{"Code Type: " + codeType}</Text>
+              <Button
+                modifiers={[fillMaxWidth()]}
+                onClick={() => {
+                  copy.mutate(data, {
+                    onError(error) {
+                      snackbarRef.current?.showSnackbar({
+                        message: error.message,
+                      });
+                    },
+                    onSuccess() {
+                      snackbarRef.current?.showSnackbar({
+                        message: "Copied!",
+                      });
+                    },
+                  });
+                }}
+                enabled={!copy.isPending}
+              >
+                <Text>Copy</Text>
+              </Button>
+              <Button
+                modifiers={[fillMaxWidth()]}
+                onClick={() => {
+                  setData("");
+                }}
+              >
+                <Text>Continue</Text>
+              </Button>
+            </Column>
+          </Card>
+          <Box modifiers={[align("bottomCenter")]}>
+            <SnackbarHost ref={snackbarRef} />
           </Box>
-        </Surface>
-      </Host>
-    );
-  }
+        </Box>
+      );
+    }
 
-  const toggleCameraFacing = () => {
-    setFacing((current) => (current === "back" ? "front" : "back"));
+    const toggleCameraFacing = () => {
+      setFacing((current) => (current === "back" ? "front" : "back"));
+    };
+
+    return (
+      <>
+        <RNHostView>
+          <CameraView
+            facing={facing}
+            barcodeScannerSettings={{
+              barcodeTypes: [
+                "aztec",
+                "ean13",
+                "ean8",
+                "qr",
+                "pdf417",
+                "upc_e",
+                "datamatrix",
+                "code39",
+                "code93",
+                "itf14",
+                "codabar",
+                "code128",
+                "upc_a",
+              ],
+            }}
+            onBarcodeScanned={(res) => {
+              setData(res.data);
+              setCodeType(res.type);
+            }}
+            style={{
+              flex: 1,
+              alignItems: "center",
+              justifyContent: "flex-end",
+              padding: 64,
+            }}
+          />
+        </RNHostView>
+        <Column horizontalAlignment="center">
+          <Spacer modifiers={[weight(1)]} />
+          <FloatingActionButton onClick={toggleCameraFacing}>
+            <FloatingActionButton.Icon>
+              <Icon source={require("@expo/material-symbols/camera.xml")} />
+            </FloatingActionButton.Icon>
+          </FloatingActionButton>
+          <Spacer modifiers={[height(64)]} />
+        </Column>
+      </>
+    );
   };
 
   return (
     <Host style={{ flex: 1 }}>
-      <RNHostView>
-        <CameraView
-          facing={facing}
-          barcodeScannerSettings={{
-            barcodeTypes: [
-              "aztec",
-              "ean13",
-              "ean8",
-              "qr",
-              "pdf417",
-              "upc_e",
-              "datamatrix",
-              "code39",
-              "code93",
-              "itf14",
-              "codabar",
-              "code128",
-              "upc_a",
-            ],
-          }}
-          onBarcodeScanned={(res) => {
-            setData(res.data);
-            setCodeType(res.type);
-          }}
-          style={{
-            flex: 1,
-            alignItems: "center",
-            justifyContent: "flex-end",
-            padding: 64,
-          }}
-        />
-      </RNHostView>
-      <Column alignment="center">
-        <Spacer flexible />
-        <FloatingActionButton onClick={toggleCameraFacing}>
-          <FloatingActionButton.Icon>
-            <Icon
-              name={Icon.select({
-                android: import("@expo/material-symbols/camera.xml"),
-                ios: "camera",
-              })}
-            />
-          </FloatingActionButton.Icon>
-        </FloatingActionButton>
-        <Spacer size={64} />
-      </Column>
+      <Surface>{renderContent()}</Surface>
     </Host>
   );
 }

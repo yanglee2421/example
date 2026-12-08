@@ -3,13 +3,18 @@ import { AppHeader } from "@/components/app-header";
 import { useLocaleDate } from "@/hooks/useLocaleDate";
 import { useLocaleTime } from "@/hooks/useLocaleTime";
 import { useStorageStore } from "@/hooks/useStorageStore";
-import { Column, Host, Icon, List, Text } from "@expo/ui";
 import {
   Card,
   CircularProgressIndicator,
+  Column,
   HorizontalDivider,
+  Host,
+  Icon,
+  LazyColumn,
   ListItem,
+  PullToRefreshBox,
   Surface,
+  Text,
 } from "@expo/ui/jetpack-compose";
 import {
   clickable,
@@ -32,7 +37,10 @@ export default function Page() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column alignment="center" modifiers={[fillMaxWidth(), paddingAll(32)]}>
+        <Column
+          modifiers={[fillMaxWidth(), paddingAll(32)]}
+          horizontalAlignment="center"
+        >
           <CircularProgressIndicator />
         </Column>
       );
@@ -41,9 +49,9 @@ export default function Page() {
     if (query.isError) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Error</Text>
-            <Text textStyle={{ fontSize: 14 }}>{query.error?.message}</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Error</Text>
+            <Text style={{ fontSize: 14 }}>{query.error?.message}</Text>
           </Column>
         </Card>
       );
@@ -54,9 +62,9 @@ export default function Page() {
     if (list.length === 0) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Empty</Text>
-            <Text textStyle={{ fontSize: 14 }}>No Data Found</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Empty</Text>
+            <Text style={{ fontSize: 14 }}>No Data Found</Text>
           </Column>
         </Card>
       );
@@ -85,10 +93,7 @@ export default function Page() {
           >
             <ListItem.TrailingContent>
               <Icon
-                name={Icon.select({
-                  ios: "0.circle",
-                  android: import("@expo/material-symbols/arrow_right_alt.xml"),
-                })}
+                source={require("@expo/material-symbols/arrow_right_alt.xml")}
               />
             </ListItem.TrailingContent>
             <ListItem.OverlineContent>
@@ -108,17 +113,21 @@ export default function Page() {
       <Surface>
         <Column>
           <AppHeader pageName="History" />
-          <List
+          <PullToRefreshBox
             onRefresh={async () => {
               await query.refetch();
             }}
+            isRefreshing={query.isRefetching}
+            contentAlignment="topCenter"
           >
-            <Column style={{ padding: 12 }}>
-              <Text textStyle={{ fontSize: 22 }}>{date}</Text>
-              <Text textStyle={{ fontSize: 16 }}>{time}</Text>
-            </Column>
-            {renderQuery()}
-          </List>
+            <LazyColumn>
+              <Column modifiers={[paddingAll(12)]}>
+                <Text style={{ fontSize: 22 }}>{date}</Text>
+                <Text style={{ fontSize: 16 }}>{time}</Text>
+              </Column>
+              {renderQuery()}
+            </LazyColumn>
+          </PullToRefreshBox>
         </Column>
       </Surface>
     </Host>

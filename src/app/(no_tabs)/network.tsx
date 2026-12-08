@@ -1,12 +1,19 @@
 import { AppHeader } from "@/components/app-header";
-import { Column, Host, Row, Text } from "@expo/ui";
 import type { SnackbarHostRef } from "@expo/ui/jetpack-compose";
-import { Card, SnackbarHost, Surface } from "@expo/ui/jetpack-compose";
+import {
+  Card,
+  Column,
+  Host,
+  Row,
+  SnackbarHost,
+  Surface,
+  Text,
+} from "@expo/ui/jetpack-compose";
 import {
   clickable,
   fillMaxSize,
   fillMaxWidth,
-  weight,
+  paddingAll,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { setStringAsync } from "expo-clipboard";
@@ -72,7 +79,10 @@ export default function Network() {
       <Surface>
         <Column modifiers={[fillMaxSize()]}>
           <AppHeader pageName="Network" />
-          <Column spacing={12} style={{ padding: 12 }} modifiers={[weight(1)]}>
+          <Column
+            modifiers={[paddingAll(12)]}
+            verticalArrangement={{ spacedBy: 12 }}
+          >
             <Card
               modifiers={[
                 fillMaxWidth(),
@@ -81,9 +91,9 @@ export default function Network() {
                 }),
               ]}
             >
-              <Column style={{ padding: 14 }}>
-                <Text textStyle={{ fontSize: 24 }}>{state.type}</Text>
-                <Text textStyle={{ fontSize: 16 }}>
+              <Column modifiers={[paddingAll(14)]}>
+                <Text style={{ fontSize: 24 }}>{state.type}</Text>
+                <Text style={{ fontSize: 16 }}>
                   {netSelector(
                     !!state.isConnected,
                     !!state.isInternetReachable,
@@ -114,9 +124,9 @@ export default function Network() {
                   fillMaxWidth(),
                 ]}
               >
-                <Column style={{ padding: 14 }}>
-                  <Text textStyle={{ fontSize: 24 }}>IP</Text>
-                  <Text textStyle={{ fontSize: 16 }}>{ip.data}</Text>
+                <Column modifiers={[paddingAll(14)]}>
+                  <Text style={{ fontSize: 24 }}>IP</Text>
+                  <Text style={{ fontSize: 16 }}>{ip.data}</Text>
                 </Column>
               </Card>
             )}

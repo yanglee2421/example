@@ -1,14 +1,27 @@
 import { fetchDiary } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
 import { useStorageStore } from "@/hooks/useStorageStore";
-import { Button, Column, Host, List, ListItem, Text } from "@expo/ui";
 import {
+  Button,
   Card,
   CircularProgressIndicator,
+  Column,
   HorizontalDivider,
+  Host,
+  Icon,
+  IconButton,
+  LazyColumn,
+  PullToRefreshBox,
+  Row,
   Surface,
+  Text,
 } from "@expo/ui/jetpack-compose";
-import { fillMaxWidth, paddingAll } from "@expo/ui/jetpack-compose/modifiers";
+import {
+  fillMaxWidth,
+  padding,
+  paddingAll,
+  weight,
+} from "@expo/ui/jetpack-compose/modifiers";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { setStringAsync } from "expo-clipboard";
 import React from "react";
@@ -29,7 +42,10 @@ export default function Page() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column alignment="center" modifiers={[fillMaxWidth(), paddingAll(32)]}>
+        <Column
+          horizontalAlignment="center"
+          modifiers={[fillMaxWidth(), paddingAll(32)]}
+        >
           <CircularProgressIndicator />
         </Column>
       );
@@ -38,9 +54,9 @@ export default function Page() {
     if (query.isError) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Error</Text>
-            <Text textStyle={{ fontSize: 14 }}>{query.error?.message}</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Error</Text>
+            <Text style={{ fontSize: 14 }}>{query.error?.message}</Text>
           </Column>
         </Card>
       );
@@ -51,43 +67,51 @@ export default function Page() {
     if (list.length === 0) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Empty</Text>
-            <Text textStyle={{ fontSize: 14 }}>No Data Found</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Empty</Text>
+            <Text style={{ fontSize: 14 }}>No Data Found</Text>
           </Column>
         </Card>
       );
     }
 
     return (
-      <>
+      <Column>
         {list.map((item) => {
           return (
             <React.Fragment key={item.data}>
-              <ListItem
-                onPress={async () => {
-                  try {
-                    await setStringAsync(item.data);
-                    await Share.share({ message: item.data });
-                  } catch {
-                    Alert.alert("Error");
-                  }
-                }}
-                supportingText={item.data.trim()}
-              />
+              <Row
+                modifiers={[padding(12, 8, 12, 8)]}
+                verticalAlignment="center"
+              >
+                <Text modifiers={[weight(1)]}>{item.data?.trim()}</Text>
+                <IconButton
+                  onClick={async () => {
+                    try {
+                      await setStringAsync(item.data);
+                      await Share.share({ message: item.data });
+                    } catch {
+                      Alert.alert("Error");
+                    }
+                  }}
+                >
+                  <Icon source={require("@expo/material-symbols/share.xml")} />
+                </IconButton>
+              </Row>
               <HorizontalDivider />
             </React.Fragment>
           );
         })}
-        <ListItem>
+        <Row modifiers={[padding(12, 8, 12, 8)]} verticalAlignment="center">
           <Button
-            onPress={() => query.fetchNextPage()}
-            disabled={query.isFetchingNextPage}
-            label="Load more"
+            onClick={() => query.fetchNextPage()}
+            enabled={!query.isFetchingNextPage}
             modifiers={[fillMaxWidth()]}
-          />
-        </ListItem>
-      </>
+          >
+            <Text>Load more</Text>
+          </Button>
+        </Row>
+      </Column>
     );
   };
 
@@ -96,14 +120,16 @@ export default function Page() {
       <Surface>
         <Column>
           <AppHeader pageName="Locking Dog" />
-          <List
+          <PullToRefreshBox
             onRefresh={async () => {
               queryClient.removeQueries({ queryKey: fetcher.queryKey });
               await query.refetch();
             }}
+            isRefreshing={query.isRefetching}
+            contentAlignment="topCenter"
           >
-            {renderQuery()}
-          </List>
+            <LazyColumn>{renderQuery()}</LazyColumn>
+          </PullToRefreshBox>
         </Column>
       </Surface>
     </Host>

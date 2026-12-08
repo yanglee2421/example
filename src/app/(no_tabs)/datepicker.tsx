@@ -1,5 +1,4 @@
 import { AppHeader } from "@/components/app-header";
-import event from "@expo/material-symbols/event.xml";
 import {
   Card,
   Column,
@@ -64,7 +63,7 @@ const DateField = (props: DateFieldProps) => {
         </OutlinedTextField.SupportingText>
         <OutlinedTextField.TrailingIcon>
           <IconButton onClick={() => setShow(true)}>
-            <Icon source={event} />
+            <Icon source={require("@expo/material-symbols/event.xml")} />
           </IconButton>
         </OutlinedTextField.TrailingIcon>
       </OutlinedTextField>
@@ -101,7 +100,7 @@ export default function DatePickerPage() {
         <Column verticalArrangement={{ spacedBy: 12 }}>
           <AppHeader pageName="Date Picker" />
           <Card modifiers={[padding(12, 0, 12, 0), fillMaxWidth()]}>
-            <Column modifiers={[paddingAll(12)]}>
+            <Column modifiers={[paddingAll(16)]}>
               <Text style={{ fontSize: 20 }}>
                 {`共${calcDayCount(begin, end)}天`}
               </Text>
