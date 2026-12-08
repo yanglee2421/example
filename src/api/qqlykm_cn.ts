@@ -1,26 +1,8 @@
+import { useStorageStore } from "@/hooks/useStorageStore";
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
-import type { AxiosRequestConfig } from "axios";
-import axios from "axios";
+import { fetch } from "expo/fetch";
 
 const baseURL = "https://qqlykm.cn/api";
-
-export const qqlykm = axios.create({
-  baseURL,
-  timeout: 1000 * 30,
-});
-
-qqlykm.interceptors.response.use((res) => {
-  if (res.data.success) {
-    return res;
-  }
-
-  if (res.data.code === 200) {
-    return res;
-  }
-
-  console.error(res);
-  throw new Error(res.data.msg);
-});
 
 interface DiaryRes {
   success: boolean;
@@ -29,11 +11,17 @@ interface DiaryRes {
 
 const DIARY_PATH = "/diary/index";
 
-export const fetchDiary = () =>
-  infiniteQueryOptions({
+export const fetchDiary = () => {
+  return infiniteQueryOptions({
     queryKey: [baseURL, DIARY_PATH, "GET"],
-    queryFn({ signal }) {
-      return qqlykm<DiaryRes>({ signal, url: DIARY_PATH });
+    async queryFn({ signal }) {
+      const qqlykmKey = useStorageStore.getState().qqlykmKey;
+      const url = new URL(DIARY_PATH, baseURL);
+      url.searchParams.set("key", qqlykmKey);
+      const res = await fetch(url, { signal });
+      const data: DiaryRes = await res.json();
+
+      return data;
     },
 
     initialPageParam: {
@@ -44,6 +32,7 @@ export const fetchDiary = () =>
       return { idx: lastParams.idx + 1 };
     },
   });
+};
 
 interface FengjingRes {
   success: true;
@@ -60,14 +49,17 @@ interface FengjingRes {
 
 const FENGJING_PATH = "/fengjing/index";
 
-export const fetchFengjing = () =>
-  infiniteQueryOptions({
+export const fetchFengjing = () => {
+  return infiniteQueryOptions({
     queryKey: [baseURL, FENGJING_PATH, "GET"],
-    queryFn({ signal }) {
-      return qqlykm<FengjingRes>({
-        url: FENGJING_PATH,
-        signal,
-      });
+    async queryFn({ signal }) {
+      const qqlykmKey = useStorageStore.getState().qqlykmKey;
+      const url = new URL(FENGJING_PATH, baseURL);
+      url.searchParams.set("key", qqlykmKey);
+      const res = await fetch(url, { signal });
+      const data: FengjingRes = await res.json();
+
+      return data;
     },
 
     initialPageParam: {
@@ -78,6 +70,7 @@ export const fetchFengjing = () =>
       return { idx: lastParams.idx + 1 };
     },
   });
+};
 
 interface HistoryGetRes {
   success: true;
@@ -91,13 +84,20 @@ interface HistoryGetRes {
 
 const HISTORY_GET_PATH = "/history/get";
 
-export const fetchHistoryGet = () =>
-  queryOptions({
+export const fetchHistoryGet = () => {
+  return queryOptions({
     queryKey: [baseURL, HISTORY_GET_PATH, "GET"],
-    queryFn({ signal }) {
-      return qqlykm<HistoryGetRes>({ signal, url: HISTORY_GET_PATH });
+    async queryFn({ signal }) {
+      const qqlykmKey = useStorageStore.getState().qqlykmKey;
+      const url = new URL(HISTORY_GET_PATH, baseURL);
+      url.searchParams.set("key", qqlykmKey);
+      const res = await fetch(url, { signal });
+      const data: HistoryGetRes = await res.json();
+
+      return data;
     },
   });
+};
 
 interface JijiangshangyingRes {
   success: boolean;
@@ -116,11 +116,14 @@ const JIJIANGSHANGYING_PATH = "/jijiangshangying/get";
 export const fetchJijiangshangying = () =>
   queryOptions({
     queryKey: [baseURL, JIJIANGSHANGYING_PATH, "GET"],
-    queryFn({ signal }) {
-      return qqlykm<JijiangshangyingRes>({
-        signal,
-        url: JIJIANGSHANGYING_PATH,
-      });
+    async queryFn({ signal }) {
+      const qqlykmKey = useStorageStore.getState().qqlykmKey;
+      const url = new URL(JIJIANGSHANGYING_PATH, baseURL);
+      url.searchParams.set("key", qqlykmKey);
+      const res = await fetch(url, { signal });
+      const data: JijiangshangyingRes = await res.json();
+
+      return data;
     },
   });
 
@@ -141,11 +144,14 @@ const JOKE_INDEX_PATH = "/joke/index";
 export const fetchJoke = () =>
   infiniteQueryOptions({
     queryKey: [baseURL, JOKE_INDEX_PATH, "GET"],
-    queryFn({ signal }) {
-      return qqlykm<JokeRes>({
-        url: JOKE_INDEX_PATH,
-        signal,
-      });
+    queryFn: async ({ signal }) => {
+      const qqlykmKey = useStorageStore.getState().qqlykmKey;
+      const url = new URL(JOKE_INDEX_PATH, baseURL);
+      url.searchParams.set("key", qqlykmKey);
+      const res = await fetch(url, { signal });
+      const data: JokeRes = await res.json();
+
+      return data;
     },
 
     initialPageParam: {
@@ -174,8 +180,14 @@ const NEWS_PATH = "/60s/index";
 export const fetchNews = () =>
   queryOptions({
     queryKey: [baseURL, NEWS_PATH, "GET"],
-    queryFn({ signal }) {
-      return qqlykm<NewsRes>({ signal, url: NEWS_PATH });
+    queryFn: async ({ signal }) => {
+      const qqlykmKey = useStorageStore.getState().qqlykmKey;
+      const url = new URL(NEWS_PATH, baseURL);
+      url.searchParams.set("key", qqlykmKey);
+      const res = await fetch(url, { signal });
+      const data: NewsRes = await res.json();
+
+      return data;
     },
   });
 
@@ -190,11 +202,17 @@ interface RandtextRes {
 
 const RANDTEXT_PATH = "/randtext/get";
 
-export const fetchRandtext = () =>
-  infiniteQueryOptions({
+export const fetchRandtext = () => {
+  return infiniteQueryOptions({
     queryKey: [baseURL, RANDTEXT_PATH, "GET"],
-    queryFn({ signal }) {
-      return qqlykm<RandtextRes>({ signal, url: RANDTEXT_PATH });
+    queryFn: async ({ signal }) => {
+      const qqlykmKey = useStorageStore.getState().qqlykmKey;
+      const url = new URL(RANDTEXT_PATH, baseURL);
+      url.searchParams.set("key", qqlykmKey);
+      const res = await fetch(url, { signal });
+      const data: RandtextRes = await res.json();
+
+      return data;
     },
 
     initialPageParam: {
@@ -205,32 +223,4 @@ export const fetchRandtext = () =>
       return { idx: lastParams.idx + 1 };
     },
   });
-
-interface IPParams {
-  ip?: string;
-}
-
-type IPConf = AxiosRequestConfig & {
-  params: IPParams;
 };
-
-interface IPRes {
-  success: true;
-  data: {
-    ip: "117.151.14.189";
-    location: "中国–湖北 移动/数据上网公共出口";
-    country: "中国–湖北";
-    net: "移动/数据上网公共出口";
-  };
-  msg: "查询成功";
-}
-
-const IP_PATH = "/free/ip/get";
-
-export const fetchIp = (conf: IPConf) =>
-  queryOptions({
-    queryKey: [baseURL, IP_PATH, "GET", conf],
-    queryFn({ signal }) {
-      return qqlykm<IPRes>({ signal, url: IP_PATH, ...conf });
-    },
-  });

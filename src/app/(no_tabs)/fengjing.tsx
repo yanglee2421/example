@@ -77,7 +77,7 @@ export default function Page() {
     }
 
     return list.map((item) => (
-      <RNHostView matchContents key={item.data.data.cover}>
+      <RNHostView matchContents key={item.data.cover}>
         <View style={{ paddingInline: 12, paddingTop: 12 }}>
           <View
             style={{
@@ -87,19 +87,19 @@ export default function Page() {
             }}
           >
             <ImageBackground
-              source={{ uri: item.data.data.cover }}
+              source={{ uri: item.data.cover }}
               style={[{ width: "100%", height: "100%" }]}
             >
               <Host style={{ flex: 1 }}>
                 <Column
                   onPress={() => {
-                    const url = item.data.data.cover;
+                    const url = item.data.cover;
                     hanldeImagePress(url);
                   }}
                   alignment="center"
                 >
                   <Spacer flexible />
-                  <Text>{item.data.data.tag}</Text>
+                  <Text>{item.data.tag}</Text>
                   <Spacer flexible />
                 </Column>
               </Host>

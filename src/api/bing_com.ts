@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import axios from "axios";
+import { fetch } from "expo/fetch";
 
 interface BingImageParams {
   idx: number;
@@ -38,31 +38,34 @@ interface BingImageRes {
 
 const CN_BING = "https://cn.bing.com";
 const WWW_BING = "https://www.bing.com";
-const TIMEOUT = 1000 * 30;
 const path = "/HPImageArchive.aspx";
-
-export const cnBing = axios.create({
-  timeout: TIMEOUT,
-  baseURL: CN_BING,
-});
-
-export const wwwBing = axios.create({
-  timeout: TIMEOUT,
-  baseURL: WWW_BING,
-});
 
 export const fetchCnBingImage = (params: BingImageParams) =>
   queryOptions({
     queryKey: [CN_BING, path, "GET", params],
-    queryFn({ signal }) {
-      return cnBing<BingImageRes>({ url: path, params, signal });
+    async queryFn({ signal }) {
+      const url = new URL(path, CN_BING);
+      url.searchParams.set("format", params.format);
+      url.searchParams.set("n", params.n.toString(10));
+      url.searchParams.set("idx", params.idx.toString(10));
+      const res = await fetch(url, { signal });
+      const data: BingImageRes = await res.json();
+
+      return data;
     },
   });
 
 export const fetchBingImage = (params: BingImageParams) =>
   queryOptions({
     queryKey: [WWW_BING, path, "GET", params],
-    queryFn({ signal }) {
-      return wwwBing<BingImageRes>({ url: path, params, signal });
+    async queryFn({ signal }) {
+      const url = new URL(path, WWW_BING);
+      url.searchParams.set("format", params.format);
+      url.searchParams.set("n", params.n.toString(10));
+      url.searchParams.set("idx", params.idx.toString(10));
+      const res = await fetch(url, { signal });
+      const data: BingImageRes = await res.json();
+
+      return data;
     },
   });

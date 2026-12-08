@@ -63,17 +63,17 @@ export default function Page() {
       <>
         {list.map((item) => {
           return (
-            <React.Fragment key={item.data.data}>
+            <React.Fragment key={item.data}>
               <ListItem
                 onPress={async () => {
                   try {
-                    await setStringAsync(item.data.data);
-                    await Share.share({ message: item.data.data });
+                    await setStringAsync(item.data);
+                    await Share.share({ message: item.data });
                   } catch {
                     Alert.alert("Error");
                   }
                 }}
-                supportingText={item.data.data.trim()}
+                supportingText={item.data.trim()}
               />
               <HorizontalDivider />
             </React.Fragment>

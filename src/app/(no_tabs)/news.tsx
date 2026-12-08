@@ -38,19 +38,15 @@ export default function News() {
       );
     }
 
-    const list = query.data.data.data.news;
+    const list = query.data.data.news;
 
     return (
       <>
         <ListItem>
           <Column>
-            <Text textStyle={{ fontSize: 20 }}>
-              {query.data?.data.data.date}
-            </Text>
+            <Text textStyle={{ fontSize: 20 }}>{query.data?.data.date}</Text>
             <Spacer size={2} />
-            <Text textStyle={{ fontSize: 14 }}>
-              {query.data?.data.data.weiyu}
-            </Text>
+            <Text textStyle={{ fontSize: 14 }}>{query.data?.data.weiyu}</Text>
           </Column>
         </ListItem>
         <HorizontalDivider />

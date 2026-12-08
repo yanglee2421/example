@@ -43,7 +43,7 @@ export default function Page() {
       );
     }
 
-    const list = query.data.data.data;
+    const list = query.data.data;
 
     if (list.length === 0) {
       return (

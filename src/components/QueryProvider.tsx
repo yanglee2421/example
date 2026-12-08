@@ -1,14 +1,12 @@
-import React from "react";
-import { AppState, Platform } from "react-native";
-import * as ExpoNet from "expo-network";
 import {
   focusManager,
   onlineManager,
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
-import { qqlykm } from "@/api/qqlykm_cn";
-import { useStorageStore } from "@/hooks/useStorageStore";
+import * as ExpoNet from "expo-network";
+import React from "react";
+import { AppState, Platform } from "react-native";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -35,7 +33,6 @@ const queryClient = new QueryClient({
 export const QueryProvider = (props: React.PropsWithChildren) => {
   useSyncOnline();
   useSyncFocus();
-  useSyncQqlykm();
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -64,23 +61,4 @@ const useSyncFocus = () => {
 
     return () => subscription.remove();
   }, []);
-};
-
-const useSyncQqlykm = () => {
-  const qqlykmKey = useStorageStore((s) => s.qqlykmKey);
-
-  // Checking the API_KEY must happen before the component is presented to the user
-  React.useInsertionEffect(() => {
-    const id = qqlykm.interceptors.request.use((config) => {
-      if (!qqlykmKey) {
-        throw new Error("API_KEY not ready");
-      }
-
-      config.params = { ...(config.params || {}), key: qqlykmKey };
-
-      return config;
-    });
-
-    return () => qqlykm.interceptors.request.eject(id);
-  }, [qqlykmKey]);
 };

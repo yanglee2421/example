@@ -54,7 +54,7 @@ export default function Bing() {
       );
     }
 
-    const list = query.data.data.images;
+    const list = query.data.images;
 
     if (list.length === 0) {
       return (

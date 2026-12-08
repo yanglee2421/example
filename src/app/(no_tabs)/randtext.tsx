@@ -60,10 +60,10 @@ export default function Page() {
     return (
       <>
         {list.map((item) => (
-          <React.Fragment key={item.data.data}>
+          <React.Fragment key={item.data}>
             <ListItem
-              onPress={() => Share.share({ message: item.data.data })}
-              supportingText={item.data.data.trim()}
+              onPress={() => Share.share({ message: item.data })}
+              supportingText={item.data.trim()}
             />
             <HorizontalDivider />
           </React.Fragment>
