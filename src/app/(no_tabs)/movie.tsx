@@ -108,6 +108,7 @@ export default function Page() {
               await query.refetch();
             }}
             isRefreshing={query.isRefetching}
+            contentAlignment="topCenter"
           >
             <LazyColumn>{renderQuery()}</LazyColumn>
           </PullToRefreshBox>
