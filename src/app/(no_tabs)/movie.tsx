@@ -1,7 +1,6 @@
 import { fetchJijiangshangying } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
 import { useStorageStore } from "@/hooks/useStorageStore";
-// import { Column, Host, List, Row, Spacer, Text } from "@expo/ui";
 import {
   Card,
   CircularProgressIndicator,

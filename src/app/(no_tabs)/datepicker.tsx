@@ -1,14 +1,23 @@
 import { AppHeader } from "@/components/app-header";
-import { Column, Host, Icon, Row, Text } from "@expo/ui";
+import event from "@expo/material-symbols/event.xml";
 import {
   Card,
+  Column,
   DatePickerDialog,
+  Host,
+  Icon,
   IconButton,
   OutlinedTextField,
+  Row,
   Surface,
+  Text,
   useNativeState,
 } from "@expo/ui/jetpack-compose";
-import { fillMaxWidth, padding } from "@expo/ui/jetpack-compose/modifiers";
+import {
+  fillMaxWidth,
+  padding,
+  paddingAll,
+} from "@expo/ui/jetpack-compose/modifiers";
 import dayjs from "dayjs";
 import React from "react";
 import { scheduleOnUI } from "react-native-worklets";
@@ -55,12 +64,7 @@ const DateField = (props: DateFieldProps) => {
         </OutlinedTextField.SupportingText>
         <OutlinedTextField.TrailingIcon>
           <IconButton onClick={() => setShow(true)}>
-            <Icon
-              name={Icon.select({
-                ios: "0.circle",
-                android: import("@expo/material-symbols/event.xml"),
-              })}
-            />
+            <Icon source={event} />
           </IconButton>
         </OutlinedTextField.TrailingIcon>
       </OutlinedTextField>
@@ -94,16 +98,16 @@ export default function DatePickerPage() {
   return (
     <Host style={{ flex: 1 }}>
       <Surface>
-        <Column spacing={12}>
+        <Column verticalArrangement={{ spacedBy: 12 }}>
           <AppHeader pageName="Date Picker" />
           <Card modifiers={[padding(12, 0, 12, 0), fillMaxWidth()]}>
-            <Column style={{ padding: 12 }}>
-              <Text textStyle={{ fontSize: 20 }}>
+            <Column modifiers={[paddingAll(12)]}>
+              <Text style={{ fontSize: 20 }}>
                 {`共${calcDayCount(begin, end)}天`}
               </Text>
             </Column>
           </Card>
-          <Row style={{ paddingHorizontal: 12, paddingVertical: 0 }}>
+          <Row modifiers={[padding(12, 0, 12, 0)]}>
             <DateField
               value={begin}
               onChange={setBegin}
@@ -111,7 +115,7 @@ export default function DatePickerPage() {
               helperText="请选择开始日期"
             />
           </Row>
-          <Row style={{ paddingHorizontal: 12, paddingVertical: 0 }}>
+          <Row modifiers={[padding(12, 0, 12, 0)]}>
             <DateField
               value={end}
               onChange={setEnd}

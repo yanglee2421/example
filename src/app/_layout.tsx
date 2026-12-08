@@ -1,8 +1,7 @@
 import { QueryProvider } from "@/components/QueryProvider";
 import { db } from "@/db/db";
 import { useStorageHasHydrated } from "@/hooks/useStorageStore";
-import { Column, Host, Text } from "@expo/ui";
-import { Surface } from "@expo/ui/jetpack-compose";
+import { Column, Host, Surface, Text } from "@expo/ui/jetpack-compose";
 import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
 import * as QuickActions from "expo-quick-actions";
 import { RouterAction, useQuickActionRouting } from "expo-quick-actions/router";
@@ -91,7 +90,7 @@ export default function App() {
       <Host style={{ flex: 1 }}>
         <Surface>
           <Column>
-            <Text textStyle={{ fontSize: 20 }}>Error</Text>
+            <Text style={{ fontSize: 20 }}>Error</Text>
             <Text>{"Error loading app: " + loadingProgress.error.message}</Text>
           </Column>
         </Surface>

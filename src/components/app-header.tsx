@@ -1,5 +1,14 @@
-import { Icon, Row, Spacer, Text } from "@expo/ui";
-import { HorizontalDivider, IconButton } from "@expo/ui/jetpack-compose";
+import arrow_left_alt from "@expo/material-symbols/arrow_left_alt.xml";
+import more_vert from "@expo/material-symbols/more_vert.xml";
+import {
+  HorizontalDivider,
+  Icon,
+  IconButton,
+  Row,
+  Spacer,
+  Text,
+} from "@expo/ui/jetpack-compose";
+import { padding, weight, width } from "@expo/ui/jetpack-compose/modifiers";
 import { useRouter } from "expo-router";
 
 interface AppHeaderProps {
@@ -14,32 +23,22 @@ export const AppHeader = (props: AppHeaderProps) => {
 
   return (
     <>
-      <Row style={{ paddingVertical: 8 }} alignment="center">
+      <Row verticalAlignment="center" modifiers={[padding(0, 8, 0, 8)]}>
         {showBack ? (
           <IconButton
             onClick={() => {
               router.back();
             }}
           >
-            <Icon
-              name={Icon.select({
-                ios: "0.circle",
-                android: import("@expo/material-symbols/arrow_left_alt.xml"),
-              })}
-            />
+            <Icon source={arrow_left_alt} />
           </IconButton>
         ) : (
-          <Spacer size={16} />
+          <Spacer modifiers={[width(16)]} />
         )}
-        <Text textStyle={{ fontSize: 24 }}>{pageName}</Text>
-        <Spacer flexible />
+        <Text style={{ fontSize: 24 }}>{pageName}</Text>
+        <Spacer modifiers={[weight(1)]} />
         <IconButton>
-          <Icon
-            name={Icon.select({
-              ios: "0.circle",
-              android: import("@expo/material-symbols/more_vert.xml"),
-            })}
-          />
+          <Icon source={more_vert} />
         </IconButton>
       </Row>
       <HorizontalDivider />

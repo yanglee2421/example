@@ -15,7 +15,6 @@ import {
   PullToRefreshBox,
   SnackbarHost,
   SnackbarHostRef,
-  Spacer,
   Surface,
   Text,
 } from "@expo/ui/jetpack-compose";
@@ -87,28 +86,31 @@ export default function Page() {
       );
     }
 
-    return list.map((item) => (
+    return list.map((item, index) => (
       <React.Fragment key={item.data.cover}>
-        <Spacer modifiers={[height(12)]} />
-        <Box modifiers={[padding(12, 0, 12, 0)]}>
+        <Box
+          modifiers={[
+            padding(12, index ? 0 : 12, 12, 0),
+            clickable(() => {
+              const url = item.data.cover;
+              hanldeImagePress(url);
+            }),
+          ]}
+        >
           <Image
             source={{ uri: item.data.cover }}
             modifiers={[clip(Shapes.RoundedCorner(12)), height(218)]}
-            contentScale="crop"
+            contentScale="fillHeight"
           />
-          <Column
-            modifiers={[
-              clickable(() => {
-                const url = item.data.cover;
-                hanldeImagePress(url);
-              }),
-              align("center"),
-            ]}
+          <Text
+            color={"#fff"}
+            style={{
+              fontSize: 18,
+            }}
+            modifiers={[align("center")]}
           >
-            <Spacer />
-            <Text color={"#fff"}>{item.data.tag}</Text>
-            <Spacer />
-          </Column>
+            {item.data.tag}
+          </Text>
         </Box>
       </React.Fragment>
     ));
@@ -128,19 +130,21 @@ export default function Page() {
               isRefreshing={query.isRefetching}
               contentAlignment="topCenter"
             >
-              <LazyColumn>
+              <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
                 {renderQuery()}
-                <Column modifiers={[padding(12, 8, 12, 8)]}>
-                  <Button
-                    enabled={!query.isFetchingNextPage}
-                    modifiers={[fillMaxWidth()]}
-                    onClick={() => {
-                      query.fetchNextPage();
-                    }}
-                  >
-                    <Text>Load more</Text>
-                  </Button>
-                </Column>
+                <Button
+                  enabled={!query.isFetchingNextPage}
+                  modifiers={[
+                    fillMaxWidth(),
+                    padding(12, 0, 12, 12),
+                    height(44),
+                  ]}
+                  onClick={() => {
+                    query.fetchNextPage();
+                  }}
+                >
+                  <Text>Load more</Text>
+                </Button>
               </LazyColumn>
             </PullToRefreshBox>
           </Box>

@@ -1,7 +1,18 @@
 import { AppHeader } from "@/components/app-header";
-import { Button, Column, Host, RNHostView, Row } from "@expo/ui";
-import { Surface } from "@expo/ui/jetpack-compose";
-import { fillMaxWidth, weight } from "@expo/ui/jetpack-compose/modifiers";
+import {
+  Button,
+  Column,
+  Host,
+  RNHostView,
+  Row,
+  Surface,
+  Text,
+} from "@expo/ui/jetpack-compose";
+import {
+  fillMaxWidth,
+  paddingAll,
+  weight,
+} from "@expo/ui/jetpack-compose/modifiers";
 import { View } from "react-native";
 import Animated, { useSharedValue, withSpring } from "react-native-reanimated";
 
@@ -36,12 +47,10 @@ export default function HomeScreen() {
               </View>
             </RNHostView>
           </Row>
-          <Row style={{ padding: 12 }}>
-            <Button
-              onPress={handlePress}
-              label="Click me"
-              modifiers={[fillMaxWidth()]}
-            />
+          <Row modifiers={[paddingAll(12)]}>
+            <Button onClick={handlePress} modifiers={[fillMaxWidth()]}>
+              <Text>Click me</Text>
+            </Button>
           </Row>
         </Column>
       </Surface>

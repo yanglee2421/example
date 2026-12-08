@@ -13,7 +13,6 @@ import {
   Image,
   LazyColumn,
   PullToRefreshBox,
-  Spacer,
   Surface,
   Text,
 } from "@expo/ui/jetpack-compose";
@@ -81,7 +80,6 @@ export default function Bing() {
     return list.map((item) => {
       return (
         <React.Fragment key={item.url}>
-          <Spacer modifiers={[height(12)]} />
           <Box
             modifiers={[
               padding(12, 0, 12, 0),
@@ -102,14 +100,19 @@ export default function Bing() {
           >
             <Image
               source={{ uri: `https://cn.bing.com${item.url}` }}
-              modifiers={[clip(Shapes.RoundedCorner(12))]}
+              modifiers={[clip(Shapes.RoundedCorner(12)), height(218)]}
+              contentScale="fillHeight"
             />
             <Column
               modifiers={[paddingAll(16)]}
               verticalArrangement={{ spacedBy: 12 }}
             >
-              <Text style={{ fontSize: 20 }}>{item.title}</Text>
-              <Text style={{ fontSize: 16 }}>{item.copyright}</Text>
+              <Text style={{ fontSize: 20 }} color={"#fff"}>
+                {item.title}
+              </Text>
+              <Text style={{ fontSize: 16 }} color={"#fff"}>
+                {item.copyright}
+              </Text>
             </Column>
           </Box>
         </React.Fragment>
@@ -129,7 +132,7 @@ export default function Bing() {
             isRefreshing={query.isRefetching}
             contentAlignment="topCenter"
           >
-            <LazyColumn>
+            <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
               <Card modifiers={[fillMaxWidth(), padding(12, 12, 12, 0)]}>
                 <Column
                   modifiers={[paddingAll(16)]}
