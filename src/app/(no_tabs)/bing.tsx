@@ -4,22 +4,33 @@ import { useLocaleDate } from "@/hooks/useLocaleDate";
 import { useLocaleTime } from "@/hooks/useLocaleTime";
 import { downloadFile } from "@/lib/expo";
 import { nativeConfirm } from "@/lib/react-native";
-import { Column, Host, List, RNHostView, Row, Spacer, Text } from "@expo/ui";
 import {
+  Box,
   Card,
   CircularProgressIndicator,
+  Column,
+  Host,
+  Image,
+  LazyColumn,
+  PullToRefreshBox,
+  Spacer,
   Surface,
+  Text,
 } from "@expo/ui/jetpack-compose";
 import {
+  align,
+  clickable,
+  clip,
   fillMaxWidth,
+  height,
   padding,
   paddingAll,
+  Shapes,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useQuery } from "@tanstack/react-query";
-import { ImageBackground } from "expo-image";
 import { openBrowserAsync } from "expo-web-browser";
 import React from "react";
-import { Linking, View } from "react-native";
+import { Linking } from "react-native";
 import { t } from "try";
 
 export default function Bing() {
@@ -37,7 +48,7 @@ export default function Bing() {
   const renderBingImage = () => {
     if (query.isPending) {
       return (
-        <Column alignment="center" modifiers={[fillMaxWidth(), paddingAll(32)]}>
+        <Column modifiers={[fillMaxWidth(), paddingAll(32), align("center")]}>
           <CircularProgressIndicator />
         </Column>
       );
@@ -46,9 +57,9 @@ export default function Bing() {
     if (query.isError) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Error</Text>
-            <Text textStyle={{ fontSize: 14 }}>{query.error?.message}</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Error</Text>
+            <Text style={{ fontSize: 14 }}>{query.error?.message}</Text>
           </Column>
         </Card>
       );
@@ -59,9 +70,9 @@ export default function Bing() {
     if (list.length === 0) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Empty</Text>
-            <Text textStyle={{ fontSize: 14 }}>No Data Found</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Empty</Text>
+            <Text style={{ fontSize: 14 }}>No Data Found</Text>
           </Column>
         </Card>
       );
@@ -70,50 +81,37 @@ export default function Bing() {
     return list.map((item) => {
       return (
         <React.Fragment key={item.url}>
-          <Spacer size={12} />
-          <RNHostView matchContents>
-            <View
-              style={{
-                aspectRatio: 16 / 9,
-                paddingInline: 12,
-              }}
+          <Spacer modifiers={[height(12)]} />
+          <Box
+            modifiers={[
+              padding(12, 0, 12, 0),
+              clickable(async () => {
+                const [ok] = await t(async () => {
+                  await openBrowserAsync(item.copyrightlink, {
+                    enableBarCollapsing: true,
+                    enableDefaultShareMenuItem: true,
+                    createTask: false,
+                  });
+                });
+
+                if (ok) return;
+
+                Linking.openURL(item.copyrightlink);
+              }),
+            ]}
+          >
+            <Image
+              source={{ uri: `https://cn.bing.com${item.url}` }}
+              modifiers={[clip(Shapes.RoundedCorner(12))]}
+            />
+            <Column
+              modifiers={[paddingAll(16)]}
+              verticalArrangement={{ spacedBy: 12 }}
             >
-              <View style={{ borderRadius: 12, overflow: "hidden" }}>
-                <ImageBackground
-                  source={{ uri: `https://cn.bing.com${item.url}` }}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                  }}
-                >
-                  <Host style={{ flex: 1 }}>
-                    <Row
-                      onPress={async () => {
-                        const [ok] = await t(async () => {
-                          await openBrowserAsync(item.copyrightlink, {
-                            enableBarCollapsing: true,
-                            enableDefaultShareMenuItem: true,
-                            createTask: false,
-                          });
-                        });
-
-                        if (ok) return;
-
-                        Linking.openURL(item.copyrightlink);
-                      }}
-                    >
-                      <Column spacing={8} style={{ padding: 16 }}>
-                        <Text textStyle={{ fontSize: 20 }}>{item.title}</Text>
-                        <Text textStyle={{ fontSize: 16 }}>
-                          {item.copyright}
-                        </Text>
-                      </Column>
-                    </Row>
-                  </Host>
-                </ImageBackground>
-              </View>
-            </View>
-          </RNHostView>
+              <Text style={{ fontSize: 20 }}>{item.title}</Text>
+              <Text style={{ fontSize: 16 }}>{item.copyright}</Text>
+            </Column>
+          </Box>
         </React.Fragment>
       );
     });
@@ -124,19 +122,26 @@ export default function Bing() {
       <Surface>
         <Column>
           <AppHeader pageName="Bing" />
-          <List
+          <PullToRefreshBox
             onRefresh={async () => {
               await query.refetch();
             }}
+            isRefreshing={query.isRefetching}
+            contentAlignment="topCenter"
           >
-            <Card modifiers={[fillMaxWidth(), padding(12, 12, 12, 0)]}>
-              <Column modifiers={[paddingAll(16)]} spacing={4}>
-                <Text textStyle={{ fontSize: 20 }}>{time}</Text>
-                <Text textStyle={{ fontSize: 16 }}>{date}</Text>
-              </Column>
-            </Card>
-            {renderBingImage()}
-          </List>
+            <LazyColumn>
+              <Card modifiers={[fillMaxWidth(), padding(12, 12, 12, 0)]}>
+                <Column
+                  modifiers={[paddingAll(16)]}
+                  verticalArrangement={{ spacedBy: 4 }}
+                >
+                  <Text style={{ fontSize: 20 }}>{time}</Text>
+                  <Text style={{ fontSize: 16 }}>{date}</Text>
+                </Column>
+              </Card>
+              {renderBingImage()}
+            </LazyColumn>
+          </PullToRefreshBox>
         </Column>
       </Surface>
     </Host>

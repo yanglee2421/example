@@ -16,7 +16,7 @@ export const fetchDiary = () => {
     queryKey: [baseURL, DIARY_PATH, "GET"],
     async queryFn({ signal }) {
       const qqlykmKey = useStorageStore.getState().qqlykmKey;
-      const url = new URL(DIARY_PATH, baseURL);
+      const url = new URL(baseURL + DIARY_PATH);
       url.searchParams.set("key", qqlykmKey);
       const res = await fetch(url, { signal });
       const data: DiaryRes = await res.json();
@@ -54,9 +54,12 @@ export const fetchFengjing = () => {
     queryKey: [baseURL, FENGJING_PATH, "GET"],
     async queryFn({ signal }) {
       const qqlykmKey = useStorageStore.getState().qqlykmKey;
-      const url = new URL(FENGJING_PATH, baseURL);
+      const url = new URL(baseURL + FENGJING_PATH);
       url.searchParams.set("key", qqlykmKey);
       const res = await fetch(url, { signal });
+
+      console.log(url.href);
+
       const data: FengjingRes = await res.json();
 
       return data;
@@ -89,7 +92,7 @@ export const fetchHistoryGet = () => {
     queryKey: [baseURL, HISTORY_GET_PATH, "GET"],
     async queryFn({ signal }) {
       const qqlykmKey = useStorageStore.getState().qqlykmKey;
-      const url = new URL(HISTORY_GET_PATH, baseURL);
+      const url = new URL(baseURL + HISTORY_GET_PATH);
       url.searchParams.set("key", qqlykmKey);
       const res = await fetch(url, { signal });
       const data: HistoryGetRes = await res.json();
@@ -118,7 +121,7 @@ export const fetchJijiangshangying = () =>
     queryKey: [baseURL, JIJIANGSHANGYING_PATH, "GET"],
     async queryFn({ signal }) {
       const qqlykmKey = useStorageStore.getState().qqlykmKey;
-      const url = new URL(JIJIANGSHANGYING_PATH, baseURL);
+      const url = new URL(baseURL + JIJIANGSHANGYING_PATH);
       url.searchParams.set("key", qqlykmKey);
       const res = await fetch(url, { signal });
       const data: JijiangshangyingRes = await res.json();
@@ -146,7 +149,7 @@ export const fetchJoke = () =>
     queryKey: [baseURL, JOKE_INDEX_PATH, "GET"],
     queryFn: async ({ signal }) => {
       const qqlykmKey = useStorageStore.getState().qqlykmKey;
-      const url = new URL(JOKE_INDEX_PATH, baseURL);
+      const url = new URL(baseURL, JOKE_INDEX_PATH);
       url.searchParams.set("key", qqlykmKey);
       const res = await fetch(url, { signal });
       const data: JokeRes = await res.json();
@@ -182,7 +185,7 @@ export const fetchNews = () =>
     queryKey: [baseURL, NEWS_PATH, "GET"],
     queryFn: async ({ signal }) => {
       const qqlykmKey = useStorageStore.getState().qqlykmKey;
-      const url = new URL(NEWS_PATH, baseURL);
+      const url = new URL(baseURL + NEWS_PATH);
       url.searchParams.set("key", qqlykmKey);
       const res = await fetch(url, { signal });
       const data: NewsRes = await res.json();
@@ -207,7 +210,7 @@ export const fetchRandtext = () => {
     queryKey: [baseURL, RANDTEXT_PATH, "GET"],
     queryFn: async ({ signal }) => {
       const qqlykmKey = useStorageStore.getState().qqlykmKey;
-      const url = new URL(RANDTEXT_PATH, baseURL);
+      const url = new URL(baseURL + RANDTEXT_PATH);
       url.searchParams.set("key", qqlykmKey);
       const res = await fetch(url, { signal });
       const data: RandtextRes = await res.json();

@@ -3,24 +3,35 @@ import { AppHeader } from "@/components/app-header";
 import { useStorageStore } from "@/hooks/useStorageStore";
 import { downloadFile } from "@/lib/expo";
 import { nativeConfirm } from "@/lib/react-native";
-import { Button, Column, Host, List, RNHostView, Spacer, Text } from "@expo/ui";
 import {
   Box,
+  Button,
   Card,
   CircularProgressIndicator,
+  Column,
+  Host,
+  Image,
+  LazyColumn,
+  PullToRefreshBox,
   SnackbarHost,
   SnackbarHostRef,
+  Spacer,
   Surface,
+  Text,
 } from "@expo/ui/jetpack-compose";
 import {
+  align,
+  clickable,
+  clip,
   fillMaxWidth,
+  height,
+  padding,
   paddingAll,
+  Shapes,
   weight,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
-import { ImageBackground } from "expo-image";
 import React from "react";
-import { View } from "react-native";
 import { t } from "try";
 
 const fetcher = fetchFengjing();
@@ -46,7 +57,7 @@ export default function Page() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column alignment="center" modifiers={[fillMaxWidth(), paddingAll(32)]}>
+        <Column modifiers={[fillMaxWidth(), paddingAll(32), align("center")]}>
           <CircularProgressIndicator />
         </Column>
       );
@@ -55,9 +66,9 @@ export default function Page() {
     if (query.isError) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Error</Text>
-            <Text textStyle={{ fontSize: 14 }}>{query.error?.message}</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Error</Text>
+            <Text style={{ fontSize: 14 }}>{query.error?.message}</Text>
           </Column>
         </Card>
       );
@@ -68,45 +79,38 @@ export default function Page() {
     if (list.length === 0) {
       return (
         <Card modifiers={[fillMaxWidth(), paddingAll(12)]}>
-          <Column style={{ padding: 12 }}>
-            <Text textStyle={{ fontSize: 20 }}>Empty</Text>
-            <Text textStyle={{ fontSize: 14 }}>No Data Found</Text>
+          <Column modifiers={[paddingAll(12)]}>
+            <Text style={{ fontSize: 20 }}>Empty</Text>
+            <Text style={{ fontSize: 14 }}>No Data Found</Text>
           </Column>
         </Card>
       );
     }
 
     return list.map((item) => (
-      <RNHostView matchContents key={item.data.cover}>
-        <View style={{ paddingInline: 12, paddingTop: 12 }}>
-          <View
-            style={{
-              borderRadius: 12,
-              overflow: "hidden",
-              aspectRatio: 16 / 9,
-            }}
+      <React.Fragment key={item.data.cover}>
+        <Spacer modifiers={[height(12)]} />
+        <Box modifiers={[padding(12, 0, 12, 0)]}>
+          <Image
+            source={{ uri: item.data.cover }}
+            modifiers={[clip(Shapes.RoundedCorner(12)), height(218)]}
+            contentScale="crop"
+          />
+          <Column
+            modifiers={[
+              clickable(() => {
+                const url = item.data.cover;
+                hanldeImagePress(url);
+              }),
+              align("center"),
+            ]}
           >
-            <ImageBackground
-              source={{ uri: item.data.cover }}
-              style={[{ width: "100%", height: "100%" }]}
-            >
-              <Host style={{ flex: 1 }}>
-                <Column
-                  onPress={() => {
-                    const url = item.data.cover;
-                    hanldeImagePress(url);
-                  }}
-                  alignment="center"
-                >
-                  <Spacer flexible />
-                  <Text>{item.data.tag}</Text>
-                  <Spacer flexible />
-                </Column>
-              </Host>
-            </ImageBackground>
-          </View>
-        </View>
-      </RNHostView>
+            <Spacer />
+            <Text color={"#fff"}>{item.data.tag}</Text>
+            <Spacer />
+          </Column>
+        </Box>
+      </React.Fragment>
     ));
   };
 
@@ -116,22 +120,29 @@ export default function Page() {
         <Column>
           <AppHeader pageName="Landscape" />
           <Box modifiers={[weight(1)]}>
-            <List
+            <PullToRefreshBox
               onRefresh={async () => {
                 queryClient.removeQueries({ queryKey: fetcher.queryKey });
                 await query.refetch();
               }}
+              isRefreshing={query.isRefetching}
+              contentAlignment="topCenter"
             >
-              {renderQuery()}
-              <Column style={{ paddingHorizontal: 12, paddingVertical: 8 }}>
-                <Button
-                  onPress={() => query.fetchNextPage()}
-                  disabled={query.isFetchingNextPage}
-                  label="Load more"
-                  modifiers={[fillMaxWidth()]}
-                />
-              </Column>
-            </List>
+              <LazyColumn>
+                {renderQuery()}
+                <Column modifiers={[padding(12, 8, 12, 8)]}>
+                  <Button
+                    enabled={!query.isFetchingNextPage}
+                    modifiers={[fillMaxWidth()]}
+                    onClick={() => {
+                      query.fetchNextPage();
+                    }}
+                  >
+                    <Text>Load more</Text>
+                  </Button>
+                </Column>
+              </LazyColumn>
+            </PullToRefreshBox>
           </Box>
           <Box modifiers={[fillMaxWidth()]}>
             <SnackbarHost ref={snackbarRef} />

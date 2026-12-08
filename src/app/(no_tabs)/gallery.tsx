@@ -1,20 +1,27 @@
 import { AppHeader } from "@/components/app-header";
-import { Button, Column, Host, List, RNHostView, Text } from "@expo/ui";
 import {
   Box,
+  Button,
   Card,
   CircularProgressIndicator,
+  Column,
+  Host,
+  Image,
+  LazyColumn,
+  PullToRefreshBox,
   Surface,
+  Text,
 } from "@expo/ui/jetpack-compose";
 import {
   align,
   fillMaxWidth,
+  height,
+  width as jetWidth,
   onSizeChanged,
   paddingAll,
   weight,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useQuery } from "@tanstack/react-query";
-import { Image } from "expo-image";
 import { Album, usePermissions } from "expo-media-library";
 import React from "react";
 
@@ -55,17 +62,17 @@ const AlbumItem = (props: AlbumItemProps) => {
     >
       <Column>
         <Text>{query.data.title}</Text>
-        {query.data.assets.map((i) => (
-          <RNHostView matchContents key={i}>
+        {query.data.assets.map((i) => {
+          console.log(i);
+
+          return (
             <Image
-              source={i}
-              style={{
-                width,
-                height: 400,
-              }}
+              key={i}
+              source={{ uri: i }}
+              modifiers={[jetWidth(width), height(400)]}
             />
-          </RNHostView>
-        ))}
+          );
+        })}
       </Column>
     </Box>
   );
@@ -77,20 +84,24 @@ const GalleryContent = () => {
     queryFn: async () => {
       const result = await Album.getAll();
 
-      return result;
+      return result.slice(0, 10);
     },
   });
 
   return (
-    <List
+    <PullToRefreshBox
       onRefresh={async () => {
         await query.refetch();
       }}
+      isRefreshing={query.isRefetching}
+      contentAlignment="topCenter"
     >
-      {query.data?.map((item) => {
-        return <AlbumItem key={item.id} album={item} />;
-      })}
-    </List>
+      <LazyColumn>
+        {query.data?.map((item) => {
+          return <AlbumItem key={item.id} album={item} />;
+        })}
+      </LazyColumn>
+    </PullToRefreshBox>
   );
 };
 
@@ -102,7 +113,7 @@ export default function GalleryPage() {
   const renderContent = () => {
     if (!permissionResponse) {
       return (
-        <Column alignment="center" modifiers={[fillMaxWidth(), paddingAll(32)]}>
+        <Column modifiers={[fillMaxWidth(), paddingAll(32), align("center")]}>
           <CircularProgressIndicator />
         </Column>
       );
@@ -112,19 +123,18 @@ export default function GalleryPage() {
       return (
         <Box modifiers={[weight(1)]}>
           <Card modifiers={[fillMaxWidth(), paddingAll(12), align("center")]}>
-            <Column spacing={6} style={{ padding: 16 }}>
-              <Text textStyle={{ fontSize: 18 }}>
-                Access to Photos Required
-              </Text>
+            <Column
+              modifiers={[paddingAll(16)]}
+              verticalArrangement={{ spacedBy: 6 }}
+            >
+              <Text style={{ fontSize: 18 }}>Access to Photos Required</Text>
               <Text>
                 This app needs access to your photos to display the gallery.
                 Please grant access to continue.
               </Text>
-              <Button
-                label="Allow Photo Access"
-                modifiers={[fillMaxWidth()]}
-                onPress={requestPermission}
-              />
+              <Button modifiers={[fillMaxWidth()]} onClick={requestPermission}>
+                <Text>Allow Photo Access</Text>
+              </Button>
             </Column>
           </Card>
         </Box>
