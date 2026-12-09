@@ -4,22 +4,26 @@ import { useLocaleDate } from "@/hooks/useLocaleDate";
 import { useLocaleTime } from "@/hooks/useLocaleTime";
 import { useStorageStore } from "@/hooks/useStorageStore";
 import {
+  Box,
   Card,
   CircularProgressIndicator,
   Column,
-  HorizontalDivider,
   Host,
   Icon,
+  IconButton,
   LazyColumn,
-  ListItem,
   PullToRefreshBox,
+  Row,
+  Spacer,
   Surface,
   Text,
 } from "@expo/ui/jetpack-compose";
 import {
-  clickable,
   fillMaxWidth,
+  padding,
   paddingAll,
+  weight,
+  width,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useQuery } from "@tanstack/react-query";
 import { openBrowserAsync } from "expo-web-browser";
@@ -37,12 +41,12 @@ export default function Page() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column
+        <Box
           modifiers={[fillMaxWidth(), paddingAll(32)]}
-          horizontalAlignment="center"
+          contentAlignment="center"
         >
           <CircularProgressIndicator />
-        </Column>
+        </Box>
       );
     }
 
@@ -70,39 +74,41 @@ export default function Page() {
       );
     }
 
-    return list.map((i) => {
+    return list.map((i, index) => {
       return (
         <React.Fragment key={i.url}>
-          <HorizontalDivider />
-          <ListItem
-            modifiers={[
-              clickable(async () => {
-                const [ok] = await t(
-                  openBrowserAsync(i.url, {
-                    enableBarCollapsing: true,
-                    enableDefaultShareMenuItem: true,
-                    createTask: false,
-                  }),
-                );
+          <Card modifiers={[fillMaxWidth(), padding(12, 0, 12, 0)]}>
+            <Column>
+              <Row modifiers={[fillMaxWidth()]} verticalAlignment="center">
+                <Spacer modifiers={[width(8)]} />
+                <Text style={{ fontSize: 22 }}>#{index + 1}</Text>
+                <Spacer modifiers={[weight(1)]} />
+                <IconButton
+                  onClick={async () => {
+                    const [ok] = await t(
+                      openBrowserAsync(i.url, {
+                        enableBarCollapsing: true,
+                        enableDefaultShareMenuItem: true,
+                        createTask: false,
+                      }),
+                    );
 
-                if (ok) return;
+                    if (ok) return;
 
-                Linking.openURL(i.url);
-              }),
-            ]}
-          >
-            <ListItem.TrailingContent>
-              <Icon
-                source={require("@expo/material-symbols/arrow_right_alt.xml")}
-              />
-            </ListItem.TrailingContent>
-            <ListItem.OverlineContent>
-              <Text>{i.year}</Text>
-            </ListItem.OverlineContent>
-            <ListItem.HeadlineContent>
-              <Text>{i.title}</Text>
-            </ListItem.HeadlineContent>
-          </ListItem>
+                    Linking.openURL(i.url);
+                  }}
+                >
+                  <Icon
+                    source={require("@expo/material-symbols/arrow_right_alt.xml")}
+                  />
+                </IconButton>
+              </Row>
+              <Column modifiers={[paddingAll(8)]}>
+                <Text style={{ fontSize: 20 }}>{i.year}</Text>
+                <Text style={{ fontSize: 14 }}>{i.title}</Text>
+              </Column>
+            </Column>
+          </Card>
         </React.Fragment>
       );
     });
@@ -120,12 +126,16 @@ export default function Page() {
             isRefreshing={query.isRefetching}
             contentAlignment="topCenter"
           >
-            <LazyColumn>
-              <Column modifiers={[paddingAll(12)]}>
-                <Text style={{ fontSize: 22 }}>{date}</Text>
-                <Text style={{ fontSize: 16 }}>{time}</Text>
-              </Column>
+            <LazyColumn verticalArrangement={{ spacedBy: 8 }}>
+              <Spacer />
+              <Card modifiers={[fillMaxWidth(), padding(12, 0, 12, 0)]}>
+                <Column modifiers={[paddingAll(12)]}>
+                  <Text style={{ fontSize: 22 }}>{date}</Text>
+                  <Text style={{ fontSize: 16 }}>{time}</Text>
+                </Column>
+              </Card>
               {renderQuery()}
+              <Spacer />
             </LazyColumn>
           </PullToRefreshBox>
         </Column>

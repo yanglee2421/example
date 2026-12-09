@@ -44,7 +44,14 @@ const AlbumItem = (props: AlbumItemProps) => {
   });
 
   if (query.isPending) {
-    return <></>;
+    return (
+      <Box
+        modifiers={[fillMaxWidth(), paddingAll(32)]}
+        contentAlignment="center"
+      >
+        <CircularProgressIndicator />
+      </Box>
+    );
   }
 
   if (query.isError) {

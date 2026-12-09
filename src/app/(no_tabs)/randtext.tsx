@@ -2,25 +2,28 @@ import { fetchRandtext } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
 import { useStorageStore } from "@/hooks/useStorageStore";
 import {
+  Box,
   Button,
   Card,
   CircularProgressIndicator,
   Column,
-  HorizontalDivider,
   Host,
   Icon,
   IconButton,
   LazyColumn,
   PullToRefreshBox,
   Row,
+  Spacer,
   Surface,
   Text,
 } from "@expo/ui/jetpack-compose";
 import {
   fillMaxWidth,
+  height,
   padding,
   paddingAll,
   weight,
+  width,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import React from "react";
@@ -40,12 +43,12 @@ export default function Page() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column
-          horizontalAlignment="center"
+        <Box
           modifiers={[fillMaxWidth(), paddingAll(32)]}
+          contentAlignment="center"
         >
           <CircularProgressIndicator />
-        </Column>
+        </Box>
       );
     }
 
@@ -75,26 +78,34 @@ export default function Page() {
 
     return (
       <>
-        {list.map((item) => (
+        {list.map((item, index) => (
           <React.Fragment key={item.data}>
-            <Row modifiers={[padding(12, 8, 12, 8)]} verticalAlignment="center">
-              <Text modifiers={[weight(1)]}>{item.data.trim()}</Text>
-              <IconButton onClick={() => Share.share({ message: item.data })}>
-                <Icon source={require("@expo/material-symbols/share.xml")} />
-              </IconButton>
-            </Row>
-            <HorizontalDivider />
+            <Card modifiers={[fillMaxWidth(), padding(12, 0, 12, 0)]}>
+              <Column>
+                <Row modifiers={[fillMaxWidth()]} verticalAlignment="center">
+                  <Spacer modifiers={[width(8)]} />
+                  <Text style={{ fontSize: 22 }}>#{index}</Text>
+                  <Spacer modifiers={[weight(1)]} />
+                  <IconButton
+                    onClick={() => Share.share({ message: item.data })}
+                  >
+                    <Icon
+                      source={require("@expo/material-symbols/share.xml")}
+                    />
+                  </IconButton>
+                </Row>
+                <Text modifiers={[paddingAll(8)]}>{item.data.trim()}</Text>
+              </Column>
+            </Card>
           </React.Fragment>
         ))}
-        <Row modifiers={[padding(12, 8, 12, 8)]} verticalAlignment="center">
-          <Button
-            onClick={() => query.fetchNextPage()}
-            enabled={!query.isFetchingNextPage}
-            modifiers={[fillMaxWidth()]}
-          >
-            <Text>Load more</Text>
-          </Button>
-        </Row>
+        <Button
+          onClick={() => query.fetchNextPage()}
+          enabled={!query.isFetchingNextPage}
+          modifiers={[fillMaxWidth(), padding(12, 0, 12, 0), height(40)]}
+        >
+          <Text>Load more</Text>
+        </Button>
       </>
     );
   };
@@ -112,7 +123,11 @@ export default function Page() {
             isRefreshing={query.isRefetching}
             contentAlignment="topCenter"
           >
-            <LazyColumn>{renderQuery()}</LazyColumn>
+            <LazyColumn verticalArrangement={{ spacedBy: 8 }}>
+              <Spacer />
+              {renderQuery()}
+              <Spacer />
+            </LazyColumn>
           </PullToRefreshBox>
         </Column>
       </Surface>

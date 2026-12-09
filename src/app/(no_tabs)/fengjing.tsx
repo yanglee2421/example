@@ -15,6 +15,7 @@ import {
   PullToRefreshBox,
   SnackbarHost,
   SnackbarHostRef,
+  Spacer,
   Surface,
   Text,
 } from "@expo/ui/jetpack-compose";
@@ -56,12 +57,12 @@ export default function Page() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column
+        <Box
           modifiers={[fillMaxWidth(), paddingAll(32)]}
-          horizontalAlignment="center"
+          contentAlignment="center"
         >
           <CircularProgressIndicator />
-        </Column>
+        </Box>
       );
     }
 
@@ -89,34 +90,47 @@ export default function Page() {
       );
     }
 
-    return list.map((item, index) => (
-      <React.Fragment key={item.data.cover}>
-        <Box
-          modifiers={[
-            padding(12, index ? 0 : 12, 12, 0),
-            clickable(() => {
-              const url = item.data.cover;
-              hanldeImagePress(url);
-            }),
-          ]}
+    return (
+      <>
+        {list.map((item) => (
+          <React.Fragment key={item.data.cover}>
+            <Box
+              modifiers={[
+                padding(12, 0, 12, 0),
+                clickable(() => {
+                  const url = item.data.cover;
+                  hanldeImagePress(url);
+                }),
+              ]}
+            >
+              <Image
+                source={{ uri: item.data.cover }}
+                modifiers={[clip(Shapes.RoundedCorner(12)), height(218)]}
+                contentScale="fillHeight"
+              />
+              <Text
+                color={"#fff"}
+                style={{
+                  fontSize: 18,
+                }}
+                modifiers={[align("center")]}
+              >
+                {item.data.tag}
+              </Text>
+            </Box>
+          </React.Fragment>
+        ))}
+        <Button
+          enabled={!query.isFetchingNextPage}
+          modifiers={[fillMaxWidth(), padding(12, 0, 12, 0), height(40)]}
+          onClick={() => {
+            query.fetchNextPage();
+          }}
         >
-          <Image
-            source={{ uri: item.data.cover }}
-            modifiers={[clip(Shapes.RoundedCorner(12)), height(218)]}
-            contentScale="fillHeight"
-          />
-          <Text
-            color={"#fff"}
-            style={{
-              fontSize: 18,
-            }}
-            modifiers={[align("center")]}
-          >
-            {item.data.tag}
-          </Text>
-        </Box>
-      </React.Fragment>
-    ));
+          <Text>Load more</Text>
+        </Button>
+      </>
+    );
   };
 
   return (
@@ -134,20 +148,9 @@ export default function Page() {
               contentAlignment="topCenter"
             >
               <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
+                <Spacer />
                 {renderQuery()}
-                <Button
-                  enabled={!query.isFetchingNextPage}
-                  modifiers={[
-                    fillMaxWidth(),
-                    padding(12, 0, 12, 12),
-                    height(44),
-                  ]}
-                  onClick={() => {
-                    query.fetchNextPage();
-                  }}
-                >
-                  <Text>Load more</Text>
-                </Button>
+                <Spacer />
               </LazyColumn>
             </PullToRefreshBox>
           </Box>

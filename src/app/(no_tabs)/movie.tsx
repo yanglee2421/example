@@ -2,6 +2,7 @@ import { fetchJijiangshangying } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
 import { useStorageStore } from "@/hooks/useStorageStore";
 import {
+  Box,
   Card,
   CircularProgressIndicator,
   Column,
@@ -16,7 +17,6 @@ import {
   Text,
 } from "@expo/ui/jetpack-compose";
 import {
-  align,
   fillMaxWidth,
   height,
   paddingAll,
@@ -35,9 +35,12 @@ export default function Page() {
   const renderQuery = () => {
     if (query.isPending) {
       return (
-        <Column modifiers={[fillMaxWidth(), paddingAll(32), align("center")]}>
+        <Box
+          modifiers={[fillMaxWidth(), paddingAll(32)]}
+          contentAlignment="center"
+        >
           <CircularProgressIndicator />
-        </Column>
+        </Box>
       );
     }
 

@@ -56,12 +56,12 @@ export default function Qrcode() {
     // Camera permissions are still loading.
     if (!permission) {
       return (
-        <Column
+        <Box
           modifiers={[fillMaxWidth(), paddingAll(32)]}
-          horizontalAlignment="center"
+          contentAlignment="center"
         >
           <CircularProgressIndicator />
-        </Column>
+        </Box>
       );
     }
 

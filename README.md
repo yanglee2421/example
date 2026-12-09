@@ -7,11 +7,9 @@
 [windows-long-paths](https://docs.expo.dev/troubleshooting/windows-long-paths)
 
 ```powershell
-# Install chocolatey
 # Install JDK
 # Install Android CLI
-powershell -c "irm https://community.chocolatey.org/install.ps1|iex"
-choco install -y microsoft-openjdk17
+winget install --id Microsoft.OpenJDK.17
 winget install --id Google.AndroidCLI
 
 # Enable Windows long path support
@@ -24,8 +22,8 @@ android sdk install platform-tools
 android sdk install cmake/3.31.6
 
 # Create and start Emulator
-avdmanager create avd -n iphone -k "system-images;android-36;google_apis;x86_64" -d "pixel"
-emulator -avd iphone -gpu host
+android emulator create medium_phone
+android emulator start medium_phone
 ```
 
 ## Build
