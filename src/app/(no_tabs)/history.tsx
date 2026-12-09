@@ -126,7 +126,7 @@ export default function Page() {
             isRefreshing={query.isRefetching}
             contentAlignment="topCenter"
           >
-            <LazyColumn verticalArrangement={{ spacedBy: 8 }}>
+            <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
               <Spacer />
               <Card modifiers={[fillMaxWidth(), padding(12, 0, 12, 0)]}>
                 <Column modifiers={[paddingAll(12)]}>

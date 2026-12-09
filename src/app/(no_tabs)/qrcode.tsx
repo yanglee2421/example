@@ -94,7 +94,7 @@ export default function Qrcode() {
           <Card modifiers={[align("center"), padding(16, 0, 16, 0)]}>
             <Column
               modifiers={[paddingAll(16)]}
-              verticalArrangement={{ spacedBy: 8 }}
+              verticalArrangement={{ spacedBy: 12 }}
             >
               <Text style={{ fontSize: 24 }}>QR Code</Text>
               <Text style={{ fontSize: 14 }}>{"Code Data: " + data}</Text>

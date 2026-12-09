@@ -13,6 +13,7 @@ import {
   Image,
   LazyColumn,
   PullToRefreshBox,
+  Spacer,
   Surface,
   Text,
 } from "@expo/ui/jetpack-compose";
@@ -135,7 +136,8 @@ export default function Bing() {
             contentAlignment="topCenter"
           >
             <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
-              <Card modifiers={[fillMaxWidth(), padding(12, 12, 12, 0)]}>
+              <Spacer />
+              <Card modifiers={[fillMaxWidth(), padding(12, 0, 12, 0)]}>
                 <Column
                   modifiers={[paddingAll(16)]}
                   verticalArrangement={{ spacedBy: 4 }}
@@ -145,6 +147,7 @@ export default function Bing() {
                 </Column>
               </Card>
               {renderBingImage()}
+              <Spacer />
             </LazyColumn>
           </PullToRefreshBox>
         </Column>

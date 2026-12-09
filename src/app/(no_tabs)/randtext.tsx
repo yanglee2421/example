@@ -84,7 +84,7 @@ export default function Page() {
               <Column>
                 <Row modifiers={[fillMaxWidth()]} verticalAlignment="center">
                   <Spacer modifiers={[width(8)]} />
-                  <Text style={{ fontSize: 22 }}>#{index}</Text>
+                  <Text style={{ fontSize: 22 }}>#{index + 1}</Text>
                   <Spacer modifiers={[weight(1)]} />
                   <IconButton
                     onClick={() => Share.share({ message: item.data })}
@@ -123,7 +123,7 @@ export default function Page() {
             isRefreshing={query.isRefetching}
             contentAlignment="topCenter"
           >
-            <LazyColumn verticalArrangement={{ spacedBy: 8 }}>
+            <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
               <Spacer />
               {renderQuery()}
               <Spacer />

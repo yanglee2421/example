@@ -106,7 +106,7 @@ export default function News() {
               isRefreshing={query.isRefetching}
               contentAlignment="topCenter"
             >
-              <LazyColumn verticalArrangement={{ spacedBy: 8 }}>
+              <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
                 {renderQuery()}
               </LazyColumn>
             </PullToRefreshBox>

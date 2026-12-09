@@ -96,7 +96,7 @@ export default function About() {
               }}
             >
               <Row
-                horizontalArrangement={{ spacedBy: 8 }}
+                horizontalArrangement={{ spacedBy: 12 }}
                 verticalAlignment="center"
               >
                 <Icon

@@ -166,7 +166,7 @@ export default function Page() {
               isRefreshing={query.isRefetching}
               contentAlignment="topCenter"
             >
-              <LazyColumn verticalArrangement={{ spacedBy: 8 }}>
+              <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
                 <Spacer />
                 {renderQuery()}
                 <Spacer />
