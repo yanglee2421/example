@@ -1,7 +1,7 @@
 {
   "name": "@yanglee2421/expo",
   "main": "expo-router/entry",
-  "version": "0.0.46",
+  "version": "0.0.47",
   "dependencies": {
     "@expo/material-symbols": "^0.1.1",
     "@expo/ui": "~58.1.0",
