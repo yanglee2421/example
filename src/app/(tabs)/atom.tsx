@@ -1,6 +1,5 @@
 import { AppHeader } from "@/components/app-header";
 import * as consts from "@/lib/constants";
-import ads_click from "@expo/material-symbols/ads_click.xml";
 import {
   Button,
   Column,
@@ -52,7 +51,10 @@ export default function Page() {
                       horizontalArrangement={{ spacedBy: 6 }}
                       horizontalAlignment="center"
                     >
-                      <Icon source={ads_click} size={16} />
+                      <Icon
+                        source={require("@expo/material-symbols/ads_click.xml")}
+                        size={16}
+                      />
                       <Text>Favorite</Text>
                     </Row>
                   </Column>
@@ -64,7 +66,10 @@ export default function Page() {
                     horizontalArrangement={{ spacedBy: 6 }}
                     horizontalAlignment="center"
                   >
-                    <Icon source={ads_click} size={16} />
+                    <Icon
+                      source={require("@expo/material-symbols/ads_click.xml")}
+                      size={16}
+                    />
                     <Text>Favorite</Text>
                   </Row>
                 </Button>

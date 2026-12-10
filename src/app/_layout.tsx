@@ -91,7 +91,9 @@ export default function App() {
         <Surface>
           <Column>
             <Text style={{ fontSize: 20 }}>Error</Text>
-            <Text>{"Error loading app: " + loadingProgress.error.message}</Text>
+            <Text>
+              {"Failed to load app: " + loadingProgress.error.message}
+            </Text>
           </Column>
         </Surface>
       </Host>
