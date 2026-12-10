@@ -57,9 +57,6 @@ export const fetchFengjing = () => {
       const url = new URL(baseURL + FENGJING_PATH);
       url.searchParams.set("key", qqlykmKey);
       const res = await fetch(url, { signal });
-
-      console.log(url.href);
-
       const data: FengjingRes = await res.json();
 
       return data;

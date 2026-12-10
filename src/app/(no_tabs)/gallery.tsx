@@ -70,8 +70,6 @@ const AlbumItem = (props: AlbumItemProps) => {
       <Column>
         <Text>{query.data.title}</Text>
         {query.data.assets.map((i) => {
-          console.log(i);
-
           return (
             <Image
               key={i}
