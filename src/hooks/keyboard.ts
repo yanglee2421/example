@@ -1,42 +1,45 @@
 import React from "react";
 import { Keyboard } from "react-native";
+import { Observable, merge } from "rxjs";
 
-export const useKeyboardVisible = () =>
-  React.useSyncExternalStore(
-    (onStateChange) => {
-      const subscribeShow = Keyboard.addListener(
-        "keyboardDidShow",
-        onStateChange,
-      );
-      const subscribeHide = Keyboard.addListener(
-        "keyboardDidHide",
-        onStateChange,
-      );
+const keyboardDidShow$ = new Observable<unknown>((s) => {
+  const subscription = Keyboard.addListener("keyboardDidShow", () => {
+    s.next(null);
+  });
 
-      return () => {
-        subscribeShow.remove();
-        subscribeHide.remove();
-      };
+  return () => {
+    subscription.remove();
+  };
+});
+
+const keyboardDidHide$ = new Observable<unknown>((s) => {
+  const subscription = Keyboard.addListener("keyboardDidHide", () => {
+    s.next(null);
+  });
+
+  return () => {
+    subscription.remove();
+  };
+});
+
+const keyboardChange$ = merge(keyboardDidShow$, keyboardDidHide$);
+
+export const useKeyboardVisible = () => {
+  return React.useSyncExternalStore(
+    (f) => {
+      const subscription = keyboardChange$.subscribe(f);
+      return () => subscription.unsubscribe();
     },
     () => Keyboard.isVisible(),
   );
+};
 
-export const useKeyboardHeight = () =>
-  React.useSyncExternalStore(
-    (onStateChange) => {
-      const subscribeShow = Keyboard.addListener(
-        "keyboardDidShow",
-        onStateChange,
-      );
-      const subscribeHide = Keyboard.addListener(
-        "keyboardDidHide",
-        onStateChange,
-      );
-
-      return () => {
-        subscribeShow.remove();
-        subscribeHide.remove();
-      };
+export const useKeyboardHeight = () => {
+  return React.useSyncExternalStore(
+    (f) => {
+      const subscription = keyboardChange$.subscribe(f);
+      return () => subscription.unsubscribe();
     },
     () => Keyboard.metrics()?.height || 0,
   );
+};

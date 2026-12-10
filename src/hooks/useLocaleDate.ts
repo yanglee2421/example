@@ -1,17 +1,17 @@
-import { onAnimationFrame } from "@/lib/utils";
+import dayjs from "dayjs";
 import React from "react";
+import { animationFrames } from "rxjs";
 
-export const useLocaleDate = () =>
-  React.useSyncExternalStore(
-    onAnimationFrame,
-    () => getDateString(),
+export const useLocaleDate = () => {
+  return React.useSyncExternalStore(
+    (f) => {
+      const subscription = animationFrames().subscribe(f);
+      return () => subscription.unsubscribe();
+    },
     () => getDateString(),
   );
+};
 
-const getDateString = () =>
-  new Date().toLocaleDateString(void 0, {
-    weekday: "short",
-    year: "numeric",
-    month: "2-digit",
-    day: "numeric",
-  });
+const getDateString = () => {
+  return dayjs().format("YYYY-MM-DD");
+};

@@ -1,15 +1,15 @@
 import AsyncStorage from "expo-sqlite/kv-store";
+import React from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
-import React from "react";
 
 export type Mode = "light" | "dark" | "system";
 
-type Store = {
+interface Store {
   qqlykmKey: string;
   mode: Mode;
-};
+}
 
 const createInitialState = (): Store => {
   return {
@@ -26,9 +26,9 @@ export const useStorageStore = create<Store>()(
   }),
 );
 
-export const useStorageHasHydrated = () =>
-  React.useSyncExternalStore(
+export const useStorageHasHydrated = () => {
+  return React.useSyncExternalStore(
     (onStoreChange) => useStorageStore.persist.onFinishHydration(onStoreChange),
     () => useStorageStore.persist.hasHydrated(),
-    () => false,
   );
+};

@@ -1,15 +1,17 @@
-import { onAnimationFrame } from "@/lib/utils";
+import dayjs from "dayjs";
 import React from "react";
+import { animationFrames } from "rxjs";
 
-export const useLocaleTime = () =>
-  React.useSyncExternalStore(
-    onAnimationFrame,
-    () => getTimeString(),
+export const useLocaleTime = () => {
+  return React.useSyncExternalStore(
+    (f) => {
+      const s = animationFrames().subscribe(f);
+      return () => s.unsubscribe();
+    },
     () => getTimeString(),
   );
+};
 
-const getTimeString = () =>
-  new Date().toLocaleTimeString(void 0, {
-    timeStyle: "short",
-    hour12: false,
-  });
+const getTimeString = () => {
+  return dayjs().format("HH:mm:ss");
+};

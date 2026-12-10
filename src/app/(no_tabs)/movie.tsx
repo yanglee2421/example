@@ -18,11 +18,9 @@ import {
 } from "@expo/ui/jetpack-compose";
 import {
   fillMaxWidth,
-  height,
   paddingAll,
   weight,
   width,
-  wrapContentHeight,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
@@ -74,19 +72,17 @@ export default function Page() {
           return (
             <React.Fragment key={item.title}>
               <Row
-                modifiers={[wrapContentHeight(), paddingAll(10)]}
+                modifiers={[paddingAll(10)]}
                 horizontalArrangement={{ spacedBy: 12 }}
+                verticalAlignment="top"
               >
-                <Image
-                  source={{ uri: item.picUrl }}
-                  modifiers={[width(80), height(120)]}
-                />
+                <Image source={{ uri: item.picUrl }} modifiers={[width(80)]} />
                 <Column
-                  modifiers={[weight(1), height(120)]}
+                  modifiers={[weight(1)]}
                   verticalArrangement={{ spacedBy: 2 }}
                 >
                   <Text style={{ fontSize: 18 }}>{item.title}</Text>
-                  <Spacer />
+                  <Spacer modifiers={[weight(1)]} />
                   <Text style={{ fontSize: 16 }}>{item.director}</Text>
                   <Text style={{ fontSize: 14 }}>{item.type}</Text>
                   <Text style={{ fontSize: 12 }}>{item.actors}</Text>

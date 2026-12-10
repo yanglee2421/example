@@ -1,7 +1,10 @@
 import { AppHeader } from "@/components/app-header";
+import { useLocaleDate } from "@/hooks/useLocaleDate";
+import { useLocaleTime } from "@/hooks/useLocaleTime";
 import * as consts from "@/lib/constants";
 import {
   Button,
+  Card,
   Column,
   Host,
   Icon,
@@ -11,7 +14,8 @@ import {
 } from "@expo/ui/jetpack-compose";
 import {
   fillMaxWidth,
-  padding,
+  height,
+  paddingAll,
   weight,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { queryOptions, useQuery } from "@tanstack/react-query";
@@ -36,45 +40,57 @@ const fetchDatabaseSize = () => {
 
 export default function Page() {
   const databaseSize = useQuery(fetchDatabaseSize());
+  const date = useLocaleDate();
+  const time = useLocaleTime();
 
   return (
     <Host style={{ flex: 1 }}>
       <Surface>
         <Column>
           <AppHeader pageName="Atom" showBack={false} />
-          <Column modifiers={[padding(10, 10, 10, 10)]}>
-            <Text>{databaseSize.data?.toString()}</Text>
+          <Column
+            modifiers={[paddingAll(12)]}
+            verticalArrangement={{ spacedBy: 12 }}
+          >
+            <Card modifiers={[fillMaxWidth()]}>
+              <Column
+                modifiers={[paddingAll(12)]}
+                verticalArrangement={{ spacedBy: 6 }}
+              >
+                <Text style={{ fontSize: 24 }}>{time}</Text>
+                <Text style={{ fontSize: 16 }}>{date}</Text>
+              </Column>
+            </Card>
+            <Card modifiers={[fillMaxWidth()]}>
+              <Text modifiers={[paddingAll(12)]}>
+                {databaseSize.data?.toString()}
+              </Text>
+            </Card>
             <Row horizontalArrangement={{ spacedBy: 6 }}>
-              <Column modifiers={[weight(1)]}>
-                <Button modifiers={[fillMaxWidth()]}>
-                  <Column>
-                    <Row
-                      horizontalArrangement={{ spacedBy: 6 }}
-                      horizontalAlignment="center"
-                    >
-                      <Icon
-                        source={require("@expo/material-symbols/ads_click.xml")}
-                        size={16}
-                      />
-                      <Text>Favorite</Text>
-                    </Row>
-                  </Column>
-                </Button>
-              </Column>
-              <Column modifiers={[weight(1)]}>
-                <Button modifiers={[fillMaxWidth()]}>
-                  <Row
-                    horizontalArrangement={{ spacedBy: 6 }}
-                    horizontalAlignment="center"
-                  >
-                    <Icon
-                      source={require("@expo/material-symbols/ads_click.xml")}
-                      size={16}
-                    />
-                    <Text>Favorite</Text>
-                  </Row>
-                </Button>
-              </Column>
+              <Button modifiers={[weight(1), height(40)]}>
+                <Row
+                  horizontalArrangement={{ spacedBy: 6 }}
+                  horizontalAlignment="center"
+                >
+                  <Icon
+                    source={require("@expo/material-symbols/ads_click.xml")}
+                    size={16}
+                  />
+                  <Text>Favorite</Text>
+                </Row>
+              </Button>
+              <Button modifiers={[weight(1), height(40)]}>
+                <Row
+                  horizontalArrangement={{ spacedBy: 6 }}
+                  horizontalAlignment="center"
+                >
+                  <Icon
+                    source={require("@expo/material-symbols/ads_click.xml")}
+                    size={16}
+                  />
+                  <Text>Favorite</Text>
+                </Row>
+              </Button>
             </Row>
           </Column>
         </Column>
