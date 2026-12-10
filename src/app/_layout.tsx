@@ -73,7 +73,10 @@ const RootLayout = (props: React.PropsWithChildren) => {
 export default function App() {
   const color = useColorScheme();
   const hasHydrated = useStorageHasHydrated();
-  const migrationState = useMigrations(db, migrations);
+  const migrationState = useMigrations(db, {
+    journal: { entries: [] },
+    migrations: migrations.migrations,
+  });
   const loadingProgress = calcLoadingStatus(migrationState, hasHydrated);
 
   React.useEffect(() => {
