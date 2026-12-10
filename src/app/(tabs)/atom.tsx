@@ -16,12 +16,13 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import * as fs from "expo-file-system";
+import { firstValueFrom, timer } from "rxjs";
 
 const fetchDatabaseSize = () => {
   return queryOptions({
     queryKey: ["fetchDatabaseSize", consts.databaseName],
     async queryFn() {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await firstValueFrom(timer(200));
       const file = new fs.File(
         fs.Paths.document,
         `SQLite/${consts.databaseName}`,
