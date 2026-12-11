@@ -1,6 +1,6 @@
 import { AppHeader } from "@/components/app-header";
-import { useLocaleDate } from "@/hooks/useLocaleDate";
-import { useLocaleTime } from "@/hooks/useLocaleTime";
+import { useLocaleDate } from "@/hooks/use-locale-date";
+import { useLocaleTime } from "@/hooks/use-locale-time";
 import * as consts from "@/lib/constants";
 import {
   Button,

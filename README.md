@@ -18,7 +18,6 @@ New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name
 # Add Env ANDROID_HOME %USERPROFILE%\AppData\Local\Android\Sdk
 # Install Android SDK packages
 android init
-android sdk install platform-tools
 android sdk install cmake/3.31.6
 
 # Create and start Emulator

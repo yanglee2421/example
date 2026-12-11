@@ -1,6 +1,6 @@
 import { fetchRandtext } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
-import { useStorageStore } from "@/hooks/useStorageStore";
+import { useStorageStore } from "@/hooks/use-storage-store";
 import {
   Box,
   Button,
@@ -94,7 +94,9 @@ export default function Page() {
                     />
                   </IconButton>
                 </Row>
-                <Text modifiers={[paddingAll(8)]}>{item.data.trim()}</Text>
+                <Text modifiers={[padding(8, 0, 8, 8)]}>
+                  {item.data.trim()}
+                </Text>
               </Column>
             </Card>
           </React.Fragment>

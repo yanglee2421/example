@@ -1,6 +1,6 @@
 import { fetchNews } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
-import { useStorageStore } from "@/hooks/useStorageStore";
+import { useStorageStore } from "@/hooks/use-storage-store";
 import {
   Box,
   Card,

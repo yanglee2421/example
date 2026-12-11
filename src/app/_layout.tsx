@@ -1,6 +1,6 @@
-import { QueryProvider } from "@/components/QueryProvider";
+import { QueryProvider } from "@/components/query-provider";
 import { db } from "@/db/db";
-import { useStorageHasHydrated } from "@/hooks/useStorageStore";
+import { useStorageHasHydrated } from "@/hooks/use-storage-store";
 import { Column, Host, Surface, Text } from "@expo/ui/jetpack-compose";
 import { useMigrations } from "drizzle-orm/expo-sqlite/migrator";
 import * as QuickActions from "expo-quick-actions";

@@ -1,7 +1,5 @@
 import { fetchCnBingImage } from "@/api/bing_com";
 import { AppHeader } from "@/components/app-header";
-import { useLocaleDate } from "@/hooks/useLocaleDate";
-import { useLocaleTime } from "@/hooks/useLocaleTime";
 import { downloadFile } from "@/lib/expo";
 import { nativeConfirm } from "@/lib/react-native";
 import {
@@ -34,8 +32,6 @@ import { t } from "try";
 
 export default function Bing() {
   const query = useQuery(fetchCnBingImage({ format: "js", idx: 0, n: 8 }));
-  const date = useLocaleDate();
-  const time = useLocaleTime();
 
   const hanldeImagePress = async (url: string) => {
     const [] = await t(async () => {
@@ -137,15 +133,6 @@ export default function Bing() {
           >
             <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
               <Spacer />
-              <Card modifiers={[fillMaxWidth(), padding(12, 0, 12, 0)]}>
-                <Column
-                  modifiers={[paddingAll(16)]}
-                  verticalArrangement={{ spacedBy: 4 }}
-                >
-                  <Text style={{ fontSize: 20 }}>{time}</Text>
-                  <Text style={{ fontSize: 16 }}>{date}</Text>
-                </Column>
-              </Card>
               {renderBingImage()}
               <Spacer />
             </LazyColumn>

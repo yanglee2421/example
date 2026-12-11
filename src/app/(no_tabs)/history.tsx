@@ -1,8 +1,6 @@
 import { fetchHistoryGet } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
-import { useLocaleDate } from "@/hooks/useLocaleDate";
-import { useLocaleTime } from "@/hooks/useLocaleTime";
-import { useStorageStore } from "@/hooks/useStorageStore";
+import { useStorageStore } from "@/hooks/use-storage-store";
 import {
   Box,
   Card,
@@ -35,8 +33,6 @@ export default function Page() {
   const fetcher = fetchHistoryGet();
   const apikey = useStorageStore((s) => s.qqlykmKey);
   const query = useQuery({ ...fetcher, enabled: !!apikey });
-  const date = useLocaleDate();
-  const time = useLocaleTime();
 
   const renderQuery = () => {
     if (query.isPending) {
@@ -103,7 +99,10 @@ export default function Page() {
                   />
                 </IconButton>
               </Row>
-              <Column modifiers={[paddingAll(8)]}>
+              <Column
+                modifiers={[padding(8, 0, 8, 8)]}
+                verticalArrangement={{ spacedBy: 2 }}
+              >
                 <Text style={{ fontSize: 20 }}>{i.year}</Text>
                 <Text style={{ fontSize: 14 }}>{i.title}</Text>
               </Column>
@@ -128,12 +127,6 @@ export default function Page() {
           >
             <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
               <Spacer />
-              <Card modifiers={[fillMaxWidth(), padding(12, 0, 12, 0)]}>
-                <Column modifiers={[paddingAll(12)]}>
-                  <Text style={{ fontSize: 22 }}>{date}</Text>
-                  <Text style={{ fontSize: 16 }}>{time}</Text>
-                </Column>
-              </Card>
               {renderQuery()}
               <Spacer />
             </LazyColumn>

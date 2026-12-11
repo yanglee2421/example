@@ -1,4 +1,4 @@
-import { useStorageStore } from "@/hooks/useStorageStore";
+import { useStorageStore } from "@/hooks/use-storage-store";
 import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 import { fetch } from "expo/fetch";
 
