@@ -3,16 +3,19 @@ import { useLocaleDate } from "@/hooks/use-locale-date";
 import { useLocaleTime } from "@/hooks/use-locale-time";
 import * as consts from "@/lib/constants";
 import {
+  Box,
   Button,
   Card,
   Column,
   Host,
   Icon,
+  RNHostView,
   Row,
   Surface,
   Text,
 } from "@expo/ui/jetpack-compose";
 import {
+  align,
   fillMaxWidth,
   height,
   paddingAll,
@@ -20,6 +23,14 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import * as fs from "expo-file-system";
+import React from "react";
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from "react-native-reanimated";
 import { firstValueFrom, timer } from "rxjs";
 
 const fetchDatabaseSize = () => {
@@ -38,10 +49,23 @@ const fetchDatabaseSize = () => {
   });
 };
 
+const duration = 1000 * 1.6;
+const easing = Easing.linear;
+
 export default function Page() {
   const databaseSize = useQuery(fetchDatabaseSize());
   const date = useLocaleDate();
   const time = useLocaleTime();
+
+  const sv = useSharedValue<number>(0);
+
+  React.useEffect(() => {
+    sv.value = withRepeat(withTiming(1, { duration, easing }), -1);
+  }, []);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${sv.value * 360}deg` }],
+  }));
 
   return (
     <Host style={{ flex: 1 }}>
@@ -92,6 +116,18 @@ export default function Page() {
                 </Row>
               </Button>
             </Row>
+            <Box modifiers={[weight(1), fillMaxWidth()]}>
+              <RNHostView modifiers={[align("center")]} matchContents>
+                <Animated.View style={[animatedStyle]}>
+                  <Host matchContents>
+                    <Icon
+                      source={require("@expo/material-symbols/progress_activity.xml")}
+                      size={64}
+                    />
+                  </Host>
+                </Animated.View>
+              </RNHostView>
+            </Box>
           </Column>
         </Column>
       </Surface>

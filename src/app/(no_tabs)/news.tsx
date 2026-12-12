@@ -2,7 +2,6 @@ import { fetchNews } from "@/api/qqlykm_cn";
 import { AppHeader } from "@/components/app-header";
 import { useStorageStore } from "@/hooks/use-storage-store";
 import {
-  Box,
   Card,
   CircularProgressIndicator,
   Column,
@@ -12,8 +11,6 @@ import {
   LazyColumn,
   PullToRefreshBox,
   Row,
-  SnackbarHost,
-  SnackbarHostRef,
   Spacer,
   Surface,
   Text,
@@ -23,14 +20,14 @@ import {
   height,
   padding,
   paddingAll,
+  weight,
+  width,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
 import { Share } from "react-native";
 
 export default function News() {
-  const hostRef = React.useRef<SnackbarHostRef>(null);
-
   const fetcher = fetchNews();
   const apikey = useStorageStore((s) => s.qqlykmKey);
   const query = useQuery({ ...fetcher, enabled: !!apikey });
@@ -62,7 +59,6 @@ export default function News() {
 
     return (
       <>
-        <Spacer />
         <Card modifiers={[fillMaxWidth(), padding(12, 0, 12, 0)]}>
           <Column modifiers={[paddingAll(8)]}>
             <Text style={{ fontSize: 20 }}>{query.data?.data.date}</Text>
@@ -70,12 +66,18 @@ export default function News() {
             <Text style={{ fontSize: 14 }}>{query.data?.data.weiyu}</Text>
           </Column>
         </Card>
-        {list.map((item) => {
+        {list.map((item, index) => {
           return (
             <React.Fragment key={item}>
               <Card modifiers={[padding(12, 0, 12, 0)]}>
                 <Column>
-                  <Row modifiers={[fillMaxWidth()]} horizontalArrangement="end">
+                  <Row
+                    modifiers={[fillMaxWidth()]}
+                    verticalAlignment={"center"}
+                  >
+                    <Spacer modifiers={[width(8)]} />
+                    <Text style={{ fontSize: 22 }}>#{index + 1}</Text>
+                    <Spacer modifiers={[weight(1)]} />
                     <IconButton onClick={() => Share.share({ message: item })}>
                       <Icon
                         source={require("@expo/material-symbols/share.xml")}
@@ -88,7 +90,6 @@ export default function News() {
             </React.Fragment>
           );
         })}
-        <Spacer />
       </>
     );
   };
@@ -96,25 +97,22 @@ export default function News() {
   return (
     <Host style={[{ flex: 1 }]}>
       <Surface>
-        <Box>
-          <Column>
-            <AppHeader pageName="News" />
-            <PullToRefreshBox
-              onRefresh={async () => {
-                await query.refetch();
-              }}
-              isRefreshing={query.isRefetching}
-              contentAlignment="topCenter"
-            >
-              <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
-                {renderQuery()}
-              </LazyColumn>
-            </PullToRefreshBox>
-          </Column>
-          <Box>
-            <SnackbarHost ref={hostRef} />
-          </Box>
-        </Box>
+        <Column>
+          <AppHeader pageName="News" />
+          <PullToRefreshBox
+            onRefresh={async () => {
+              await query.refetch();
+            }}
+            isRefreshing={query.isRefetching}
+            contentAlignment="topCenter"
+          >
+            <LazyColumn verticalArrangement={{ spacedBy: 12 }}>
+              <Spacer />
+              {renderQuery()}
+              <Spacer />
+            </LazyColumn>
+          </PullToRefreshBox>
+        </Column>
       </Surface>
     </Host>
   );
