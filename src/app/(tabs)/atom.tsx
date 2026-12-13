@@ -91,7 +91,12 @@ export default function Page() {
               </Text>
             </Card>
             <Row horizontalArrangement={{ spacedBy: 6 }}>
-              <Button modifiers={[weight(1), height(40)]}>
+              <Button
+                modifiers={[weight(1), height(40)]}
+                onClick={() => {
+                  fs.File.pickFileAsync();
+                }}
+              >
                 <Row
                   horizontalArrangement={{ spacedBy: 6 }}
                   horizontalAlignment="center"
@@ -103,7 +108,14 @@ export default function Page() {
                   <Text>Favorite</Text>
                 </Row>
               </Button>
-              <Button modifiers={[weight(1), height(40)]}>
+              <Button
+                modifiers={[weight(1), height(40)]}
+                onClick={() => {
+                  fs.File.pickFileAsync({
+                    mimeTypes: "image/*",
+                  });
+                }}
+              >
                 <Row
                   horizontalArrangement={{ spacedBy: 6 }}
                   horizontalAlignment="center"

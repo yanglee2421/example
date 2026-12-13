@@ -25,9 +25,9 @@ import {
   Shapes,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useQuery } from "@tanstack/react-query";
+import * as Linking from "expo-linking";
 import { openBrowserAsync } from "expo-web-browser";
 import React from "react";
-import { Linking } from "react-native";
 import { t } from "try";
 
 export default function Bing() {

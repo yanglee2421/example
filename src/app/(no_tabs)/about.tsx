@@ -17,8 +17,8 @@ import {
   weight,
 } from "@expo/ui/jetpack-compose/modifiers";
 import * as Application from "expo-application";
+import * as Linking from "expo-linking";
 import { openBrowserAsync } from "expo-web-browser";
-import { Linking } from "react-native";
 import { t } from "try";
 
 const githubUrl = "https://github.com/yanglee2421/example";

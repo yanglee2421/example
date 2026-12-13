@@ -24,9 +24,10 @@ import {
   width,
 } from "@expo/ui/jetpack-compose/modifiers";
 import { useQuery } from "@tanstack/react-query";
+import dayjs from "dayjs";
+import * as Linking from "expo-linking";
 import { openBrowserAsync } from "expo-web-browser";
 import React from "react";
-import { Linking } from "react-native";
 import { t } from "try";
 
 export default function Page() {
@@ -70,6 +71,8 @@ export default function Page() {
       );
     }
 
+    const date = dayjs().format("MM/DD");
+
     return list.map((i, index) => {
       return (
         <React.Fragment key={i.url}>
@@ -77,7 +80,7 @@ export default function Page() {
             <Column>
               <Row modifiers={[fillMaxWidth()]} verticalAlignment="center">
                 <Spacer modifiers={[width(8)]} />
-                <Text style={{ fontSize: 22 }}>#{index + 1}</Text>
+                <Text style={{ fontSize: 22 }}>{`${i.year}/${date}`}</Text>
                 <Spacer modifiers={[weight(1)]} />
                 <IconButton
                   onClick={async () => {
@@ -99,13 +102,7 @@ export default function Page() {
                   />
                 </IconButton>
               </Row>
-              <Column
-                modifiers={[padding(8, 0, 8, 8)]}
-                verticalArrangement={{ spacedBy: 2 }}
-              >
-                <Text style={{ fontSize: 20 }}>{i.year}</Text>
-                <Text style={{ fontSize: 14 }}>{i.title}</Text>
-              </Column>
+              <Text modifiers={[padding(8, 0, 8, 8)]}>{i.title}</Text>
             </Column>
           </Card>
         </React.Fragment>
