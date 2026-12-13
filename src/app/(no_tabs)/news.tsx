@@ -84,7 +84,7 @@ export default function News() {
                       />
                     </IconButton>
                   </Row>
-                  <Text modifiers={[paddingAll(8)]}>{item.trim()}</Text>
+                  <Text modifiers={[padding(8, 0, 8, 8)]}>{item.trim()}</Text>
                 </Column>
               </Card>
             </React.Fragment>
