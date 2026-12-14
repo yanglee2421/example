@@ -23,6 +23,7 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers";
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import * as fs from "expo-file-system";
+import { useRouter } from "expo-router";
 import React from "react";
 import Animated, {
   Easing,
@@ -56,7 +57,7 @@ export default function Page() {
   const databaseSize = useQuery(fetchDatabaseSize());
   const date = useLocaleDate();
   const time = useLocaleTime();
-
+  const router = useRouter();
   const sv = useSharedValue<number>(0);
 
   React.useEffect(() => {
@@ -94,7 +95,7 @@ export default function Page() {
               <Button
                 modifiers={[weight(1), height(40)]}
                 onClick={() => {
-                  fs.File.pickFileAsync();
+                  router.push("/qrcode-picker");
                 }}
               >
                 <Row
@@ -111,9 +112,7 @@ export default function Page() {
               <Button
                 modifiers={[weight(1), height(40)]}
                 onClick={() => {
-                  fs.File.pickFileAsync({
-                    mimeTypes: "image/*",
-                  });
+                  router.push("/qrcode-form");
                 }}
               >
                 <Row
