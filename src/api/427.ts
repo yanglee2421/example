@@ -1,3 +1,5 @@
+import j427 from "./427.json";
+
 export interface PDF427Input {
   // 单位名称
   dwmc: string;
@@ -74,3 +76,5 @@ export interface PDF427Input {
   // 探伤工
   tsg: string;
 }
+
+const xx: PDF427Input = j427;

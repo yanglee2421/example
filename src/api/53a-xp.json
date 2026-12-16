@@ -1,0 +1,22 @@
+{
+  "dwmc": "单位名称",
+  "tsff": "探伤方法",
+  "tsxz": "探伤性质",
+  "czz": "操作者",
+  "date": "时间",
+  "records": [
+    {
+      "zx": "轴型",
+      "zh": "轴号",
+      "szsj": "首装时间",
+      "szdw": "首装单位",
+      "lct": true,
+      "rct": true,
+      "llz": true,
+      "rlz": true,
+      "lzj": true,
+      "rzj": true,
+      "tcjg": "探测结果"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import j430 from "./430.json";
+
 export interface PDF430Input {
   // 单位名称
   dwmc: string;
@@ -138,3 +140,5 @@ export interface PDF430Input {
   //  探伤工
   tsg: string;
 }
+
+const xx: PDF430Input = j430;

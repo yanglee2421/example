@@ -1,3 +1,5 @@
+import j53a from "./53a-xp.json";
+
 interface PDF53ARecord {
   // 轴型
   zx: string;
@@ -38,3 +40,5 @@ export interface PDF53AInput {
   // 记录
   records: PDF53ARecord[];
 }
+
+const p: PDF53AInput = j53a;
